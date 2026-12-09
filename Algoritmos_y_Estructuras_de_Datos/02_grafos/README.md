@@ -66,3 +66,7 @@ Relaciona personajes con pesos de episodios; consulta el bosque mínimo, presenc
 
 Origen: `codigo/grafo/grafo_parcial.py`.
 
+
+## Incorporaciones de EllianaDuarte11
+
+Se agregó la [red informática y las variantes de casa y Star Wars](aporte_elliana/README.md), con comentarios, archivos auxiliares y guías de ejecución. La [comparación con el material previo](../00_documentacion/APORTE_ELLIANA.md) distingue temas nuevos de versiones alternativas.

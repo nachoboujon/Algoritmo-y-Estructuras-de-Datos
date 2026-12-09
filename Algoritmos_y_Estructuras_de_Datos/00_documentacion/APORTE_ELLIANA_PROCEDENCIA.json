@@ -1,0 +1,142 @@
+{
+  "repositorio": "https://github.com/EllianaDuarte11/Algoritmos-2026",
+  "commit": "bdd8b725f2b897c67d4d68cbaa39deae7cabe2f4",
+  "fecha": "2026-12-09",
+  "archivos": [
+    {
+      "origen": "ejercicio_5.Arbol.py",
+      "destino": "01_arboles/aporte_elliana/ejercicio_05_mcu.py",
+      "git_blob_sha1_original": "6ec11b657c2de03268206601bccb000c193731ee",
+      "sha256_comentado": "62a547cbd4508b58ebb54f04682958398d83cd6cb7978149ae5d5e0409f3a29a",
+      "comentarios_detallados_adicionales": 39,
+      "correcciones": []
+    },
+    {
+      "origen": "ejercicio_23.Arbol.py",
+      "destino": "01_arboles/aporte_elliana/ejercicio_23_criaturas.py",
+      "git_blob_sha1_original": "4b4525127b79b6c83e7aee59f5d71411d74ffe8f",
+      "sha256_comentado": "420d9c9a965915569170fc63b14dd5c688082b1bb7b1181c855ced45b5a94f46",
+      "comentarios_detallados_adicionales": 86,
+      "correcciones": []
+    },
+    {
+      "origen": "ejercicio_1_pokemon.py",
+      "destino": "01_arboles/aporte_elliana/ejercicio_01_pokemon.py",
+      "git_blob_sha1_original": "83ec05d6acc13709823f88128ccbef1e802844f6",
+      "sha256_comentado": "25c292a87da978da91eefa816ce0ddf150f7c695ea42f7c2657594e2399e35c2",
+      "comentarios_detallados_adicionales": 57,
+      "correcciones": [
+        "Se restituyó if nodo is None antes de crear un tipo; faltaba el if correspondiente al else."
+      ]
+    },
+    {
+      "origen": "tree.py",
+      "destino": "01_arboles/aporte_elliana/tree.py",
+      "git_blob_sha1_original": "6d3036e64d5c2b8f6e203b1375aaa50c602540f8",
+      "sha256_comentado": "892b0a17c4e3899e31211d59c681ed83619e23a00f8b7a974a827001fa548421",
+      "comentarios_detallados_adicionales": 210,
+      "correcciones": [
+        "Al reemplazar un nodo con dos hijos se copian también other_values para no mezclar claves y registros."
+      ]
+    },
+    {
+      "origen": "arbol_base.py",
+      "destino": "01_arboles/aporte_elliana/arbol_base.py",
+      "git_blob_sha1_original": "1b45f7fc50b41b4b4a794358cc3a1deebca27aa4",
+      "sha256_comentado": "4bb3bf2ede7784d6b5813dc881358130b666b953486fe2d7fc58bccfc0e21c39",
+      "comentarios_detallados_adicionales": 33,
+      "correcciones": []
+    },
+    {
+      "origen": "queue_.py",
+      "destino": "01_arboles/aporte_elliana/queue_.py",
+      "git_blob_sha1_original": "a18dc75d3e0041acde0696730b326d329ee5bd84",
+      "sha256_comentado": "fc742af944ecd89cc45c9c5416da259956756ee9a97d708a466723a2ba703bdc",
+      "comentarios_detallados_adicionales": 5,
+      "correcciones": []
+    },
+    {
+      "origen": "pokemon.json",
+      "destino": "01_arboles/aporte_elliana/pokemon.json",
+      "git_blob_sha1_original": "0780cdda17508edc6c701cd3fdb016995ad5c716",
+      "sha256_comentado": "85461120415dae408fc30cf36a8fe4426ca66880202e98cd6d474ae2fccfa5ab",
+      "comentarios_detallados_adicionales": 0,
+      "correcciones": []
+    },
+    {
+      "origen": "graph_ejercicio_5.py",
+      "destino": "02_grafos/aporte_elliana/ejercicio_05_red_informatica.py",
+      "git_blob_sha1_original": "fcf4621ac6a38c327852f6866c307ec265e967c1",
+      "sha256_comentado": "3f46bc47c1e096162947151661b1fdcc0d441a1c31b4c4bff4977202a82c54cb",
+      "comentarios_detallados_adicionales": 75,
+      "correcciones": []
+    },
+    {
+      "origen": "graph_ejercicio_14.py",
+      "destino": "02_grafos/aporte_elliana/ejercicio_14_casa.py",
+      "git_blob_sha1_original": "dbea08c4ea5f6fc34ed2a92d4f71dcaf70137696",
+      "sha256_comentado": "3318378df7a1b2e7c6f6bdc3a3f7584e0b010ffff376df14e7c6a423169892e2",
+      "comentarios_detallados_adicionales": 46,
+      "correcciones": []
+    },
+    {
+      "origen": "ejercicio_2_starwars.py",
+      "destino": "02_grafos/aporte_elliana/ejercicio_02_starwars.py",
+      "git_blob_sha1_original": "acc83ac077f66ef550f9ef6bdac020e587358c11",
+      "sha256_comentado": "a3e6f3e86d698ae2dca2426aeffb7817db6ab0350ee0038a64d458c027c63512",
+      "comentarios_detallados_adicionales": 68,
+      "correcciones": []
+    },
+    {
+      "origen": "graph.py",
+      "destino": "02_grafos/aporte_elliana/graph.py",
+      "git_blob_sha1_original": "3fd761ef7d17e17dbe2b36bcf3827c0bad7f3589",
+      "sha256_comentado": "dc3c91ca5e7519a47358d6e947fda7ceaabc011e56e8e80b69425ba14c9fcaad",
+      "comentarios_detallados_adicionales": 191,
+      "correcciones": [
+        "Se corrigió el import list_ a list, nombre del módulo que existe en el repositorio.",
+        "En Dijkstra se quitó la asignación previa de prioridad: change_priority necesita comparar el valor viejo para reordenar el heap."
+      ]
+    },
+    {
+      "origen": "heap.py",
+      "destino": "02_grafos/aporte_elliana/heap.py",
+      "git_blob_sha1_original": "82a2ff1cee1e9a76d72b12aba3d67420a669e408",
+      "sha256_comentado": "f9641108c86afe4fcad3afb09103a274f5ac828ee8c86db49d5cb6e12a787a3d",
+      "comentarios_detallados_adicionales": 104,
+      "correcciones": []
+    },
+    {
+      "origen": "list.py",
+      "destino": "02_grafos/aporte_elliana/list.py",
+      "git_blob_sha1_original": "62709f73890d2a1e82a1139fbb1c7235df7a7426",
+      "sha256_comentado": "6d9adc8975a303a39d4a19f5e3a1ea86f222de659d3c08f24aeb3a748ae38c26",
+      "comentarios_detallados_adicionales": 34,
+      "correcciones": []
+    },
+    {
+      "origen": "queue_.py",
+      "destino": "02_grafos/aporte_elliana/queue_.py",
+      "git_blob_sha1_original": "a18dc75d3e0041acde0696730b326d329ee5bd84",
+      "sha256_comentado": "fc742af944ecd89cc45c9c5416da259956756ee9a97d708a466723a2ba703bdc",
+      "comentarios_detallados_adicionales": 5,
+      "correcciones": []
+    },
+    {
+      "origen": "stack (1).py",
+      "destino": "02_grafos/aporte_elliana/stack.py",
+      "git_blob_sha1_original": "e8208471ea5f5321d820d6566ac2d4ffa85d8561",
+      "sha256_comentado": "63d09d6f2ff70dd3e8d838711e0a8c9ab5dd69c1774bf5f606e6972652284c84",
+      "comentarios_detallados_adicionales": 16,
+      "correcciones": []
+    },
+    {
+      "origen": "starwars_data.py",
+      "destino": "02_grafos/aporte_elliana/starwars_data.py",
+      "git_blob_sha1_original": "c606710ff5a52dae1a423a93dad7cbbdd8374a5e",
+      "sha256_comentado": "ef34d630fe78da1e7f2cf5e9a5d8200274acf99053d7133935049a3e0c375086",
+      "comentarios_detallados_adicionales": 2,
+      "correcciones": []
+    }
+  ]
+}

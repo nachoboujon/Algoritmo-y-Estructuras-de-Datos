@@ -75,3 +75,9 @@ Si tu instalación usa el lanzador de Windows, podés reemplazar `python` por `p
 Se conservaron las instrucciones ejecutables originales. **El ejercicio de expresiones sigue produciendo `AttributeError` por acceso a un nodo privado**, y otros ejercicios terminan pero tienen limitaciones lógicas. Consultá [las observaciones](00_documentacion/OBSERVACIONES_DEL_CODIGO.md) antes de presentarlos como soluciones terminadas. Esta entrega organiza y explica el material; no corrige silenciosamente los algoritmos.
 
 Para estudiar, empezá por [la guía](00_documentacion/GUIA_DE_ESTUDIO.md), después leé cada estructura y finalmente sus ejercicios. El [informe de verificación](00_documentacion/VERIFICACION.md) detalla qué se comprobó.
+
+## Actualización: árboles y grafos de EllianaDuarte11 — 9 de diciembre de 2026
+
+Se incorporaron seis implementaciones comentadas de [Algoritmos-2026](https://github.com/EllianaDuarte11/Algoritmos-2026): dos ejercicios sin equivalente temático (MCU y red informática) y cuatro versiones diferentes de temas ya incluidos (criaturas, Pokémon, casa y Star Wars). Están en `01_arboles/aporte_elliana` y `02_grafos/aporte_elliana`, con sus dependencias. Los 22 archivos Python mencionados al inicio corresponden a la entrega inicial; esta actualización agrega 15 archivos Python y un JSON.
+
+Consultá [el inventario, las explicaciones y las reparaciones](00_documentacion/APORTE_ELLIANA.md). Las afirmaciones anteriores sobre conservar todo el código original se refieren a la entrega inicial; las copias de este aporte incluyen las reparaciones puntuales documentadas.

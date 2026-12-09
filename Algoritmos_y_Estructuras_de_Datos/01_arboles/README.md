@@ -90,3 +90,7 @@ Crea índices por nombre, número y tipo. Busca por prefijo; varias consultas po
 
 Origen: `codigo/arbol/parcial_arbol.py`.
 
+
+## Incorporaciones de EllianaDuarte11
+
+Se agregó el [árbol MCU y las variantes de criaturas y Pokémon](aporte_elliana/README.md), con comentarios, archivos auxiliares y guías de ejecución. La [comparación con el material previo](../00_documentacion/APORTE_ELLIANA.md) distingue temas nuevos de versiones alternativas.
