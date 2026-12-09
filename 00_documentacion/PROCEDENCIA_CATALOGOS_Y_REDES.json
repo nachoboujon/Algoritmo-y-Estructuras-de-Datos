@@ -21,9 +21,9 @@
     },
     {
       "origen": "ejercicio_1_pokemon.py",
-      "destino": "01_arboles/ejercicios/11_catalogo_pokemon_json.py",
+      "destino": "01_arboles/ejercicios/11_catalogo_pokemon_tipos.py",
       "git_blob_sha1_original": "83ec05d6acc13709823f88128ccbef1e802844f6",
-      "sha256_comentado": "7eeebe5529f1651f979d30756f005c0311540f14da1f427152718e600e379574",
+      "sha256_comentado": "c6dc70b6cac934f34ece825e95765b3233acc45c0faf93d5eebcb2f1fdd8cffd",
       "comentarios_detallados_adicionales": 57,
       "correcciones": [
         "Se restituyó if nodo is None antes de crear un tipo; faltaba el if correspondiente al else."
@@ -57,11 +57,12 @@
     },
     {
       "origen": "pokemon.json",
-      "destino": "01_arboles/datos/pokemon.json",
+      "destino": "01_arboles/datos/catalogo_pokemon.py",
       "git_blob_sha1_original": "0780cdda17508edc6c701cd3fdb016995ad5c716",
-      "sha256_comentado": "85461120415dae408fc30cf36a8fe4426ca66880202e98cd6d474ae2fccfa5ab",
+      "sha256_comentado": "612766095601b6a14ddff3a1d73bc7ba3db6f1c9424250c05f2785abff8ceee0",
       "comentarios_detallados_adicionales": 0,
-      "correcciones": []
+      "correcciones": [],
+      "transformacion": "Los mismos registros se expresan como la lista de diccionarios pokemons en un módulo Python."
     },
     {
       "origen": "graph_ejercicio_5.py",

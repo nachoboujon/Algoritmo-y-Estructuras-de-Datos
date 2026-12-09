@@ -25,7 +25,7 @@ Se ejecutaron los 19 programas antes y después, en procesos separados, con la m
 - [08_criaturas_avl.py](../01_arboles/ejercicios/08_criaturas_avl.py): misma salida y sin excepción.
 - [09_huffman.py](../01_arboles/ejercicios/09_huffman.py): misma salida y sin excepción.
 - [10_catalogo_pokemon_avl.py](../01_arboles/ejercicios/10_catalogo_pokemon_avl.py): misma salida y sin excepción.
-- [11_catalogo_pokemon_json.py](../01_arboles/ejercicios/11_catalogo_pokemon_json.py): misma salida y sin excepción.
+- [11_catalogo_pokemon_tipos.py](../01_arboles/ejercicios/11_catalogo_pokemon_tipos.py): misma salida y sin excepción.
 - [01_recorridos_y_arbol_minimo.py](../02_grafos/ejercicios/01_recorridos_y_arbol_minimo.py): misma salida y sin excepción.
 - [02_red_informatica.py](../02_grafos/ejercicios/02_red_informatica.py): misma salida y sin excepción.
 - [03_cableado_casa_diccionarios.py](../02_grafos/ejercicios/03_cableado_casa_diccionarios.py): misma salida y sin excepción.
@@ -53,14 +53,14 @@ La primera columna conserva el nombre anterior del archivo; la segunda indica su
 | `ejercicio_23_criaturas.py` | [01_arboles/ejercicios/08_criaturas_avl.py](../01_arboles/ejercicios/08_criaturas_avl.py) |
 | `ejercicio_24_huffman.py` | [01_arboles/ejercicios/09_huffman.py](../01_arboles/ejercicios/09_huffman.py) |
 | `parcial_catalogo_pokemon.py` | [01_arboles/ejercicios/10_catalogo_pokemon_avl.py](../01_arboles/ejercicios/10_catalogo_pokemon_avl.py) |
-| `ejercicio_01_pokemon.py` | [01_arboles/ejercicios/11_catalogo_pokemon_json.py](../01_arboles/ejercicios/11_catalogo_pokemon_json.py) |
+| `ejercicio_01_pokemon.py` | [01_arboles/ejercicios/11_catalogo_pokemon_tipos.py](../01_arboles/ejercicios/11_catalogo_pokemon_tipos.py) |
 | `arbol.py` | [01_arboles/estructuras/arbol_binario.py](../01_arboles/estructuras/arbol_binario.py) |
 | `arbol_avl.py` | [01_arboles/estructuras/arbol_avl.py](../01_arboles/estructuras/arbol_avl.py) |
 | `cola.py` | [01_arboles/estructuras/cola.py](../01_arboles/estructuras/cola.py) |
 | `tree.py` | [01_arboles/estructuras/arbol_avl_catalogos.py](../01_arboles/estructuras/arbol_avl_catalogos.py) |
 | `arbol_base.py` | [01_arboles/estructuras/arbol_catalogo_base.py](../01_arboles/estructuras/arbol_catalogo_base.py) |
 | `queue_.py` | [01_arboles/estructuras/cola_recorridos.py](../01_arboles/estructuras/cola_recorridos.py) |
-| `pokemon.json` | [01_arboles/datos/pokemon.json](../01_arboles/datos/pokemon.json) |
+| `pokemon.json` | [01_arboles/datos/catalogo_pokemon.py](../01_arboles/datos/catalogo_pokemon.py) |
 | `ejemplo_recorridos_y_kruskal.py` | [02_grafos/ejercicios/01_recorridos_y_arbol_minimo.py](../02_grafos/ejercicios/01_recorridos_y_arbol_minimo.py) |
 | `ejercicio_05_red_informatica.py` | [02_grafos/ejercicios/02_red_informatica.py](../02_grafos/ejercicios/02_red_informatica.py) |
 | `ejercicio_14_red_de_casa.py` | [02_grafos/ejercicios/03_cableado_casa_diccionarios.py](../02_grafos/ejercicios/03_cableado_casa_diccionarios.py) |
@@ -93,3 +93,7 @@ La primera columna conserva el nombre anterior del archivo; la segunda indica su
 | `README.md` | [03_heaps/README.md](../03_heaps/README.md) |
 | `README.md` | [01_arboles/GUIA_CATALOGOS.md](../01_arboles/GUIA_CATALOGOS.md) |
 | `README.md` | [02_grafos/GUIA_REDES_Y_CAMINOS.md](../02_grafos/GUIA_REDES_Y_CAMINOS.md) |
+
+## Actualización del catálogo Pokémon
+
+Se sustituyó el archivo de datos JSON por `01_arboles/datos/catalogo_pokemon.py` y se renombró el ejercicio a `11_catalogo_pokemon_tipos.py`. Los 127 registros se conservaron sin cambios y la salida completa antes/después coincide.

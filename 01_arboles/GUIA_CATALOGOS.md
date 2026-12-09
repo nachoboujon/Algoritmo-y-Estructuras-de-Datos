@@ -13,7 +13,7 @@ Cada nodo guarda una clave `value`, un registro `other_values`, dos hijos (`left
 - `arbol_avl_catalogos.py` implementa el árbol: inserción, búsqueda, eliminación, rotaciones y recorridos.
 - `arbol_catalogo_base.py` define `ArbolBase`, una especialización que conserva los datos al reemplazar nodos con dos hijos. La copia comentada de `arbol_avl_catalogos.py` también incluye esa corrección.
 - `cola_recorridos.py` aporta la cola FIFO usada en los recorridos por nivel.
-- `pokemon.json` contiene los datos que lee el ejercicio de Pokémon. Los campos del archivo `datos/pokemon.json` son `nombre`, `numero`, `tipos`, `debilidades`, `mega` y `gigamax`; los dos últimos son indicadores booleanos.
+- `catalogo_pokemon.py` contiene los datos que lee el ejercicio de Pokémon. Los campos del archivo `datos/catalogo_pokemon.py` son `nombre`, `numero`, `tipos`, `debilidades`, `mega` y `gigamax`; los dos últimos son indicadores booleanos.
 
 **Inorden** visita izquierda–raíz–derecha y devuelve claves ascendentes. **Preorden** visita raíz–izquierda–derecha. **Por nivel** usa una cola y procesa la raíz, sus hijos, sus nietos, etc. Los métodos llamados `postorden` en este material realmente recorren derecha–raíz–izquierda y muestran claves descendentes.
 
@@ -38,9 +38,9 @@ El ejemplo busca `Dr. Strange` y lo reinserta como `Doctor Strange`.
 6. `buscar_por_coincidencia` permite encontrar fragmentos sin depender de tildes o mayúsculas.
 7. `eliminar` quita nodos y `renombrar` elimina/reinserta conservando los datos. `listar_por_nivel` usa una cola para imprimir nombres reales, no sus claves normalizadas.
 
-## 11_catalogo_pokemon_json.py — tres índices
+## 11_catalogo_pokemon_tipos.py — tres índices
 
-1. Localiza `datos/pokemon.json` a partir de la carpeta del tema, lo abre en UTF-8 y carga la lista con `json.load`.
+1. Importa `pokemons` desde `datos/catalogo_pokemon.py`: una lista de diccionarios de Python. No utiliza JSON ni lee un archivo de datos durante la ejecución.
 2. Crea tres árboles: clave de nombre → registro; clave de número → registro; clave de tipo → lista de nombres.
 3. Al cargar un tipo, crea su nodo si aún no existe; si existe, agrega otro nombre. Ese `if` faltaba en el original y se restituyó.
 4. Las búsquedas exactas por número aprovechan el índice; las búsquedas parciales por nombre recorren todo el árbol.
@@ -55,7 +55,7 @@ Desde la carpeta del tema:
 ```powershell
 python "./ejercicios/06_heroes_y_villanos_avl.py"
 python "./ejercicios/08_criaturas_avl.py"
-python "./ejercicios/11_catalogo_pokemon_json.py"
+python "./ejercicios/11_catalogo_pokemon_tipos.py"
 ```
 
 Algunos programas muestran primero números de una demostración interna de `arbol_avl_catalogos.py`. Están conservados del material original.

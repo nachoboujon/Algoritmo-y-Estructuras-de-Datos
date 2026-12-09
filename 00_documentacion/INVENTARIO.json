@@ -1,8 +1,12 @@
 {
   "fecha": "2026-12-09",
   "ejercicios": 19,
-  "archivos_python": 37,
+  "archivos_python": 38,
   "archivos": [
+    {
+      "archivo": "01_arboles/datos/catalogo_pokemon.py",
+      "sha256": "612766095601b6a14ddff3a1d73bc7ba3db6f1c9424250c05f2785abff8ceee0"
+    },
     {
       "archivo": "01_arboles/ejercicios/01_recorridos_y_conteos.py",
       "sha256": "2d339f8234dc472f2d607463be0ecbd784f1cc7f1a1f0e5f59715db25f4aadba"
@@ -44,8 +48,8 @@
       "sha256": "5c8c731b2ea315ce7577de2efd3dbe509d821ebbac6cf6b3df6bdc63eacb4dda"
     },
     {
-      "archivo": "01_arboles/ejercicios/11_catalogo_pokemon_json.py",
-      "sha256": "7eeebe5529f1651f979d30756f005c0311540f14da1f427152718e600e379574"
+      "archivo": "01_arboles/ejercicios/11_catalogo_pokemon_tipos.py",
+      "sha256": "c6dc70b6cac934f34ece825e95765b3233acc45c0faf93d5eebcb2f1fdd8cffd"
     },
     {
       "archivo": "01_arboles/estructuras/arbol_avl.py",

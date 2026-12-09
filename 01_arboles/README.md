@@ -14,7 +14,7 @@ Ejecutá los archivos de `ejercicios/`. El prefijo numérico indica un orden de 
 - [08_criaturas_avl.py](ejercicios/08_criaturas_avl.py): Catálogo de criaturas con AVL y nombres normalizados.
 - [09_huffman.py](ejercicios/09_huffman.py): Códigos binarios de Huffman a partir de frecuencias.
 - [10_catalogo_pokemon_avl.py](ejercicios/10_catalogo_pokemon_avl.py): Catálogo Pokémon: diccionario, índices AVL y consultas.
-- [11_catalogo_pokemon_json.py](ejercicios/11_catalogo_pokemon_json.py): Catálogo Pokémon desde JSON: tipos, debilidades y formas.
+- [11_catalogo_pokemon_tipos.py](ejercicios/11_catalogo_pokemon_tipos.py): Catálogo Pokémon por nombre, número y tipos, con datos en Python.
 
 ## Estructuras auxiliares
 
@@ -27,7 +27,7 @@ Ejecutá los archivos de `ejercicios/`. El prefijo numérico indica un orden de 
 
 ## Datos y explicación
 
-- [pokemon.json](datos/pokemon.json): registros de Pokémon del catálogo basado en JSON.
+- [catalogo_pokemon.py](datos/catalogo_pokemon.py): registros de Pokémon del catálogo con datos en Python.
 - [Guía de catálogos](GUIA_CATALOGOS.md): operaciones de MCU, criaturas y Pokémon.
 
 Las versiones de criaturas se distinguen por ABB o AVL. Los catálogos Pokémon se distinguen por sus datos y consultas; no son duplicados exactos.

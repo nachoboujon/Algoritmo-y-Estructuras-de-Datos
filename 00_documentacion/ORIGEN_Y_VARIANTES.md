@@ -7,7 +7,7 @@ La colección reúne el material del ZIP inicial y ejercicios de árboles y graf
 - **Héroes y villanos AVL:** incorpora filtros, cambio de nombre y separación de registros en dos árboles. [Código](../01_arboles/ejercicios/06_heroes_y_villanos_avl.py).
 - **Red informática:** incorpora equipos, switches, routers, servidores e impresora con recorridos y rutas. [Código](../02_grafos/ejercicios/02_red_informatica.py).
 - **Criaturas:** [versión ABB](../01_arboles/ejercicios/07_criaturas_abb.py) y [versión AVL](../01_arboles/ejercicios/08_criaturas_avl.py). La segunda normaliza nombres sin tildes, recorre el catálogo y renombra mediante eliminación/reinserción.
-- **Pokémon:** [catálogo con diccionario e índices AVL](../01_arboles/ejercicios/10_catalogo_pokemon_avl.py) y [catálogo cargado desde JSON](../01_arboles/ejercicios/11_catalogo_pokemon_json.py). Difieren en los datos y consultas: la segunda versión incluye debilidades y formas especiales.
+- **Pokémon:** [catálogo con diccionario e índices AVL](../01_arboles/ejercicios/10_catalogo_pokemon_avl.py) y [catálogo con tipos, debilidades y formas](../01_arboles/ejercicios/11_catalogo_pokemon_tipos.py). Difieren en los datos y consultas: la segunda versión incluye debilidades y formas especiales.
 - **Casa:** [grafo de diccionarios](../02_grafos/ejercicios/03_cableado_casa_diccionarios.py) y [grafo de objetos](../02_grafos/ejercicios/04_cableado_casa_objetos.py). También cambian sus distancias; no representan el mismo problema numérico.
 - **Star Wars:** [grafo de diccionarios](../02_grafos/ejercicios/06_personajes_star_wars_diccionarios.py) y [grafo de objetos](../02_grafos/ejercicios/07_personajes_star_wars_objetos.py). La segunda usa datos externos y Kruskal con aristas estructuradas para soportar nombres con guiones.
 
@@ -30,3 +30,7 @@ Los nombres actuales de esos módulos aparecen en [PROCEDENCIA_CATALOGOS_Y_REDES
 La reorganización sólo cambia nombres, ubicaciones e instrucciones de localización/importación. Se compararon los 19 ejercicios antes y después y conservaron sus resultados o excepciones. Los dos ZIP de respaldo que ya no estaban en la carpeta no se recrearon; las versiones publicadas previamente siguen disponibles en el historial de Git.
 
 Consultá [el índice](INDICE_EJERCICIOS.md), [las limitaciones conocidas](LIMITACIONES_CONOCIDAS.md) y [la verificación actual](REORGANIZACION_Y_VERIFICACION.md).
+
+## Datos del catálogo Pokémon
+
+Los registros de Pokémon se guardan como una lista de diccionarios en `01_arboles/datos/catalogo_pokemon.py`. Se sustituyó el JSON por un módulo Python y se verificó que el ejercicio produce exactamente la misma salida.

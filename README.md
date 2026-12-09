@@ -22,7 +22,7 @@ Algoritmos/
 │   ├── GUIA_CATALOGOS.md
 │   ├── ejercicios/        # 11 programas para ejecutar y estudiar
 │   ├── estructuras/       # ABB, AVL y colas que utilizan
-│   └── datos/             # Catálogo Pokémon en JSON
+│   └── datos/             # Catálogo Pokémon en Python
 ├── 02_grafos/
 │   ├── README.md
 │   ├── GUIA_REDES_Y_CAMINOS.md
@@ -35,7 +35,7 @@ Algoritmos/
     └── estructuras/       # Heaps generales y heap de pedidos
 ```
 
-Los números de los archivos indican **el orden sugerido de estudio**, no la numeración oficial de los TP. Las variantes se distinguen por su estructura o fuente de datos: `abb`, `avl`, `json`, `diccionarios` u `objetos`.
+Los números de los archivos indican **el orden sugerido de estudio**, no la numeración oficial de los TP. Las variantes se distinguen por su estructura o fuente de datos: `abb`, `avl`, `tipos`, `diccionarios` u `objetos`.
 
 ## Ejecutar un ejercicio
 

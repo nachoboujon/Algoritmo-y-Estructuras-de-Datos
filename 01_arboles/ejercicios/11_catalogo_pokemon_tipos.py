@@ -5,26 +5,16 @@
 # Origen: ejercicio_1_pokemon.py
 # Los comentarios explican el código; las reparaciones están detalladas en CAMBIOS.md.
 
-# Carga json para utilizar sus funciones en este archivo.
 # Localiza las estructuras del tema para ejecutar este archivo desde cualquier carpeta.
 from pathlib import Path as _RutaProyecto
 import sys as _sistema
 _carpeta_tema = _RutaProyecto(__file__).resolve().parents[1]
 _sistema.path.insert(0, str(_carpeta_tema / "estructuras"))
 
-import json
-# Carga os para utilizar sus funciones en este archivo.
-import os
-
-# Carga ArbolBase desde arbol_base para reutilizar sus operaciones.
+# Importa la estructura de los árboles y la lista de registros de Pokémon.
 from arbol_catalogo_base import ArbolBase
-# Se leen los datos de los Pokémons desde el archivo pokemon.json (carpeta datos del tema)
-# Guarda en carpeta el resultado de os.path.dirname con los argumentos indicados.
-carpeta = str(_carpeta_tema / 'datos')
-# Abre el archivo de datos y asegura su cierre al salir del bloque.
-with open(os.path.join(carpeta, 'pokemon.json'), encoding='utf-8') as archivo:
-    # Guarda en pokemons el resultado de json.load con los argumentos indicados.
-    pokemons = json.load(archivo)
+_sistema.path.insert(0, str(_carpeta_tema / "datos"))
+from catalogo_pokemon import pokemons
 
 
 # ---------------------------------------------------------------

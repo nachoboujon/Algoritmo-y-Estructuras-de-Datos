@@ -14,7 +14,7 @@ Hay 19 ejercicios. Sus números actuales indican orden de estudio; los nombres a
 - [08_criaturas_avl.py](../01_arboles/ejercicios/08_criaturas_avl.py): Catálogo de criaturas con AVL y nombres normalizados.
 - [09_huffman.py](../01_arboles/ejercicios/09_huffman.py): Códigos binarios de Huffman a partir de frecuencias.
 - [10_catalogo_pokemon_avl.py](../01_arboles/ejercicios/10_catalogo_pokemon_avl.py): Catálogo Pokémon: diccionario, índices AVL y consultas.
-- [11_catalogo_pokemon_json.py](../01_arboles/ejercicios/11_catalogo_pokemon_json.py): Catálogo Pokémon desde JSON: tipos, debilidades y formas.
+- [11_catalogo_pokemon_tipos.py](../01_arboles/ejercicios/11_catalogo_pokemon_tipos.py): Catálogo Pokémon por nombre, número y tipos, con datos en Python.
 
 ## Grafos
 
