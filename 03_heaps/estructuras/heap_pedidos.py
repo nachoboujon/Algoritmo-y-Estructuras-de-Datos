@@ -1,42 +1,44 @@
-# -*- coding: utf-8 -*-
-# ALGORITMOS Y ESTRUCTURAS DE DATOS
-# Heap máximo especializado en pedidos.
-# Origen: codigo/heap/HeapMax.py
+# ESTRUCTURA AUXILIAR
+# Heap: elegir por prioridad
 #
-# Objetivo: Define Pedido y una cola de prioridad que compara solo el campo de prioridad; evita
-# comparar objetos Pedido cuando hay empates.
+# PARA QUÉ SIRVE
+# Guarda datos de modo que el próximo a atender quede en la posición 0 de una lista. HeapMin elige
+# el menor valor; HeapMax elige el mayor. No significa que toda la lista esté ordenada.
 #
-# Edición de estudio: se agregan explicaciones sin modificar las instrucciones ejecutables.
-# Las notas ERROR PREVIO / OBSERVACIÓN describen limitaciones del material original.
+# CÓMO LEERLA
+# El elemento de posición i tiene a su padre en (i-1)//2. Sus hijos están en 2*i+1 y 2*i+2. float
+# lo sube y sink lo baja cuando cambia el orden de prioridades.
+#
+# Para los pedidos sólo se compara su prioridad, no la ficha completa.
+# Con prioridad empatada, el orden de llegada no está garantizado.
+#
 
-# Registro con el general solicitante, el planeta y la descripción de la solicitud.
 class Pedido:
-    # Guarda general, planeta y descripción del pedido para que las reglas puedan asignarle una
-    # prioridad.
+    # Crea la ficha del pedido con general, planeta y descripción. Más adelante esas tres cosas
+    # determinan su urgencia.
     def __init__(self, general: str, planeta: str, descripcion: str):
         self.general = general
         self.planeta = planeta
         self.descripcion = descripcion
 
-    # Devuelve una cadena legible con general, planeta y descripción para mostrar un Pedido en
-    # pantalla.
+    # Devuelve un texto legible con los tres campos del pedido. print usa esta presentación para
+    # mostrar la ficha.
     def __repr__(self):
         return f"Pedido(general='{self.general}', planeta='{self.planeta}', descripcion='{self.descripcion}')"
 
-# Montículo máximo: la raíz contiene el mayor valor o prioridad; no se ordena por completo toda la
-# lista.
 class HeapMax:
-    # Crea una lista interna vacía para almacenar los elementos de la estructura.
+    # Crea la lista vacía del heap. El dato prioritario ocupará la posición 0 cuando haya elementos.
     def __init__(self):
         self.elements = []
 
-    # Agrega value al final de la lista y lo hace flotar para restablecer la propiedad del heap.
+    # Recibe un dato, lo agrega al final y lo hace subir si debe atenderse antes que su padre. Así
+    # recupera el orden de prioridades.
     def add(self, value):
         self.elements.append(value)
         self.float(len(self.elements) - 1)
 
-    # Extrae y devuelve la raíz; coloca el último elemento en su lugar y lo hunde. Si está vacío,
-    # devuelve None.
+    # Retira y devuelve el elemento que debe salir primero. Para no dejar un hueco, pone el último
+    # en la raíz y lo baja hasta reacomodar el heap.
     def remove(self):
         if len(self.elements) > 0:
             self.interchange(0, len(self.elements) - 1)
@@ -46,47 +48,48 @@ class HeapMax:
         else:
             return None
 
-    # Intercambia las posiciones index_1 e index_2 de la lista interna; no devuelve valor.
+    # Recibe dos posiciones e intercambia sus contenidos. Se usa para subir o bajar un dato sin
+    # perderlo.
     def interchange(self, index_1, index_2):
         self.elements[index_1], self.elements[index_2] = self.elements[index_2], self.elements[index_1]
 
-    # Hace subir el elemento mientras mejora la prioridad de su padre, ubicado en (index - 1) // 2.
+    # Mientras un dato deba ir antes que su padre, intercambia sus posiciones y sigue comparando más
+    # arriba. Es lo que se llama hacer flotar. En esta clase, el número mayor tiene preferencia.
     def float(self, index):
-        # En la representación por lista, el padre de i se ubica en (i-1)//2.
+        # Ubicamos al padre usando la posición de lista, no un enlace entre objetos. Después de
+        # subir un nivel hay que recalcularlo.
         father = (index - 1) // 2
-        while index > 0 and self.elements[index][0] > self.elements[father][0]:  # Comparar prioridades
+        while index > 0 and self.elements[index][0] > self.elements[father][0]:
             self.interchange(index, father)
             index = father
-            # En la representación por lista, el padre de i se ubica en (i-1)//2.
             father = (index - 1) // 2
 
-    # Compara el nodo con sus hijos 2*index+1 y 2*index+2; lo baja por el hijo de mayor prioridad
-    # hasta recuperar el orden.
+    # Compara el dato con sus hijos y lo baja por el hijo que debe atenderse antes. Repite hasta que
+    # ya esté en una posición válida. En esta clase, el número mayor tiene preferencia.
     def sink(self, index):
-        # Los hijos de i se ubican en 2*i+1 y 2*i+2; se verifican los límites para no salir de la
-        # lista.
+        # Calculamos dónde estaría el hijo izquierdo. Antes de leerlo hay que comprobar que esa
+        # posición exista en la lista.
         left_child = (index * 2) + 1
         control = True
         while control and left_child < len(self.elements):
             right_child = (index * 2) + 2
             max = left_child
             if right_child < len(self.elements):
-                if self.elements[right_child][0] > self.elements[left_child][0]:  # Comparar prioridades
+                if self.elements[right_child][0] > self.elements[left_child][0]:
                     max = right_child
-            if self.elements[index][0] < self.elements[max][0]:  # Comparar prioridades
+            if self.elements[index][0] < self.elements[max][0]:
                 self.interchange(index, max)
                 index = max
-                # Los hijos de i se ubican en 2*i+1 y 2*i+2; se verifican los límites para no salir
-                # de la lista.
                 left_child = (index * 2) + 1
             else:
                 control = False
 
-    # Inserta value con priority. En HeapMax gana el número mayor; en HeapMin, el menor.
+    # Recibe un dato y una prioridad numérica. Los guarda juntos para decidir qué dato debe salir
+    # primero.
     def arrive(self, value, priority):
-        self.add((priority, value))  # Almacenar como tupla (prioridad, Pedido)
+        self.add((priority, value))
 
-    # Extrae y devuelve la entrada de mayor prioridad mediante remove. Se conserva el nombre
-    # original escrito con una sola t.
+    # Retira y devuelve la entrada prioritaria mediante remove. La entrada contiene tanto la
+    # prioridad como el dato; se conserva este nombre escrito con una sola t.
     def atention(self):
         return self.remove()

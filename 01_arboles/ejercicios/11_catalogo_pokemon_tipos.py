@@ -1,58 +1,65 @@
-# Fuente: https://github.com/EllianaDuarte11/Algoritmos-2026/blob/bdd8b725f2b897c67d4d68cbaa39deae7cabe2f4/ejercicio_1_pokemon.py
-# Guía y reparaciones: consultar el README del tema y 00_documentacion/ORIGEN_Y_VARIANTES.md en la raíz.
-# EXPLICACIÓN EN ESPAÑOL
-# Crea índices de Pokémon por nombre, número y tipo.
-# Origen: ejercicio_1_pokemon.py
-# Los comentarios explican el código; las reparaciones están detalladas en CAMBIOS.md.
+# EJERCICIO
+# Consultar Pokémon, debilidades y formas especiales
+#
+# PARA QUÉ SIRVE
+# Organizar el catálogo para buscar por número, parte del nombre o tipo, y consultar debilidades y
+# formas especiales.
+#
+# DATOS QUE USA
+# Los 127 registros se importan de datos/catalogo_pokemon.py. Son listas y diccionarios de Python;
+# no se utiliza JSON.
+#
+# IDEA PARA ENTENDERLO
+# Un árbol usa nombres, otro usa números y otro agrupa nombres por tipo. Cada uno permite una
+# forma distinta de consultar los mismos Pokémon.
+#
+# QUÉ VAS A VER
+# Se muestra la ficha del número 25, búsquedas como bul y char, listados, debilidades y cantidades
+# con megaevolución o gigamax.
+#
+# EJEMPLO PARA SEGUIRLO
+# Por ejemplo, buscar el tipo fuego recupera la lista de nombres guardada bajo ese tipo. Buscar 25
+# muestra a Pikachu.
+#
 
-# Localiza las estructuras del tema para ejecutar este archivo desde cualquier carpeta.
+# NOMBRES QUE APARECEN EN EL CÓDIGO
+# root: nodo desde el que estamos trabajando; left: su hijo izquierdo; right: su hijo derecho.
+# value: el valor usado para ordenar; other_value u other_values: su ficha con más información.
+# Cuando una función se llama a sí misma con un hijo, repite la misma tarea en esa rama menor.
+#
+
+# PREPARACIÓN. Estas líneas permiten encontrar las clases auxiliares de este tema. No resuelven el
+# ejercicio; el trabajo con los datos empieza después de los imports.
 from pathlib import Path as _RutaProyecto
 import sys as _sistema
 _carpeta_tema = _RutaProyecto(__file__).resolve().parents[1]
 _sistema.path.insert(0, str(_carpeta_tema / "estructuras"))
 
-# Importa la estructura de los árboles y la lista de registros de Pokémon.
 from arbol_catalogo_base import ArbolBase
 _sistema.path.insert(0, str(_carpeta_tema / "datos"))
+# PASO 1. Traemos la lista de registros de otro archivo Python. Todavía no son árboles: son las
+# fichas que vamos a organizar.
 from catalogo_pokemon import pokemons
 
+# PASO 2. Creamos tres formas de acceso al mismo catálogo: nombre, número y tipo.
+arbol_nombres = ArbolBase()
+arbol_numeros = ArbolBase()
+arbol_tipos = ArbolBase()
 
-# ---------------------------------------------------------------
-# Tres árboles, uno por cada índice pedido
-# ---------------------------------------------------------------
-# Guarda en arbol_nombres el resultado de ArbolBase con los argumentos indicados.
-arbol_nombres = ArbolBase()   # clave: nombre   -> datos del Pokémon
-# Guarda en arbol_numeros el resultado de ArbolBase con los argumentos indicados.
-arbol_numeros = ArbolBase()   # clave: número   -> datos del Pokémon
-# Guarda en arbol_tipos el resultado de ArbolBase con los argumentos indicados.
-arbol_tipos = ArbolBase()     # clave: tipo     -> lista con los nombres de los Pokémons de ese tipo
-
-# Carga cada Pokémon en los índices para poder consultarlo por distintas claves.
-# Recorre pokemons; en cada vuelta poke recibe el elemento correspondiente.
 for poke in pokemons:
-    # Inserta la clave poke['nombre'] y, si se indica, conserva sus datos asociados en el árbol.
     arbol_nombres.insert_node(poke['nombre'], poke)
-    # Inserta la clave poke['numero'] y, si se indica, conserva sus datos asociados en el árbol.
     arbol_numeros.insert_node(poke['numero'], poke)
-    # Recorre poke['tipos']; en cada vuelta guarda el elemento en tipo.
-    # Recorre poke['tipos']; en cada vuelta tipo recibe el elemento correspondiente.
     for tipo in poke['tipos']:
-        # Guarda en nodo el resultado de buscar en arbol_tipos; comprobá si existe antes de usarlo.
+        # Un tipo puede pertenecer a muchos Pokémon. Si el nodo de ese tipo ya existe, agregamos
+        # otro nombre a su lista; si no, lo creamos.
         nodo = arbol_tipos.search(tipo)
-        # Crea el tipo si todavía no existe; de lo contrario agrega otro nombre.
-        # Si nodo no existe, aplica el caso vacío o el final de esta búsqueda.
         if nodo is None:
-            # Inserta la clave tipo y, si se indica, conserva sus datos asociados en el árbol.
             arbol_tipos.insert_node(tipo, [poke['nombre']])
         else:
-            # Agrega poke['nombre'] al final de nodo.other_values.
             nodo.other_values.append(poke['nombre'])
 
-
-# ---------------------------------------------------------------
-# Funciones
-# ---------------------------------------------------------------
-# Imprime los campos del diccionario de un Pokémon con etiquetas legibles.
+# Recibe la ficha de un Pokémon, que es un diccionario, y muestra sus campos con nombres fáciles de
+# leer.
 def mostrar_datos(poke):
     print('Nombre:', poke['nombre'])
     print('Número:', poke['numero'])
@@ -62,145 +69,99 @@ def mostrar_datos(poke):
     print('Gigamax:', 'Sí' if poke['gigamax'] else 'No')
     print()
 
-
-# Busca una clave numérica y presenta los datos asociados si la encuentra.
-# Parámetro arbol: árbol que se consulta o construye.
+# Recibe un árbol ordenado por número y el número buscado. Muestra la ficha si existe o un aviso si
+# falta.
 def buscar_por_numero(arbol, numero):
-    # Guarda en nodo el resultado de buscar en arbol; comprobá si existe antes de usarlo.
     nodo = arbol.search(numero)
-    # Continúa sólo si nodo contiene un dato o nodo existente.
     if nodo is not None:
+        # La búsqueda devuelve un nodo del árbol. Su atributo other_values contiene la ficha
+        # completa que queremos mostrar.
         mostrar_datos(nodo.other_values)
     else:
         print('No hay un Pokémon con el número', numero)
 
-
-# Recorre todos los nombres y encuentra los que contienen el fragmento sin distinguir mayúsculas.
-# Parámetro arbol: árbol que se consulta o construye.
-# Parámetro texto: cadena de entrada cuyos caracteres se contarán.
+# Recibe un árbol y un fragmento, como bul. Muestra fichas cuyo nombre contiene ese fragmento en
+# cualquier posición, sin distinguir mayúsculas.
 def buscar_por_proximidad(arbol, texto):
-    # muestra los Pokémons cuyo nombre comienza o contiene el texto
-    # Auxiliar recursivo: visita los subárboles y realiza la consulta definida en esta función.
-    # Parámetro root: raíz del árbol o subárbol que se está procesando.
     def recorrer(root):
-        # Procesa sólo nodos existentes; None representa un subárbol vacío.
-        # Continúa sólo si root contiene un dato o nodo existente.
         if root is not None:
             recorrer(root.left)
-            # Ejecuta esta rama cuando se cumple: texto.lower() in root.value.lower().
+            # Buscamos un fragmento en cualquier parte del nombre, sin distinguir mayúsculas. "char"
+            # puede coincidir con varios nombres.
             if texto.lower() in root.value.lower():
                 mostrar_datos(root.other_values)
             recorrer(root.right)
     recorrer(arbol.root)
 
-
-# Busca el tipo y muestra en orden los nombres almacenados en ese nodo.
-# Parámetro arbol: árbol que se consulta o construye.
+# Recibe el árbol que agrupa tipos y un tipo, como fuego. Muestra de A a Z los nombres guardados en
+# ese grupo.
 def nombres_por_tipo(arbol, tipo):
-    # Guarda en nodo el resultado de buscar en arbol; comprobá si existe antes de usarlo.
     nodo = arbol.search(tipo)
-    # Continúa sólo si nodo contiene un dato o nodo existente.
     if nodo is not None:
-        # Recorre sorted(nodo.other_values); en cada vuelta guarda el elemento en nombre.
-        # Recorre sorted(nodo.other_values); en cada vuelta nombre recibe el elemento correspondiente.
+        # En el árbol de tipos, other_values es una lista de nombres. La ordenamos para mostrar ese
+        # grupo de A a Z.
         for nombre in sorted(nodo.other_values):
             print(nombre)
     else:
         print('No hay Pokémons de tipo', tipo)
 
-
-# Recorre en inorden el índice recibido e imprime número y nombre.
-# Parámetro arbol: árbol que se consulta o construye.
+# Recibe un árbol de nombres o números y muestra las fichas en el orden de esa clave: de A a Z o de
+# menor a mayor.
 def listar_ascendente(arbol):
-    # sirve para el árbol de números y para el de nombres (recorrido inorden)
-    # Auxiliar recursivo: visita los subárboles y realiza la consulta definida en esta función.
-    # Parámetro root: raíz del árbol o subárbol que se está procesando.
     def recorrer(root):
-        # Procesa sólo nodos existentes; None representa un subárbol vacío.
-        # Continúa sólo si root contiene un dato o nodo existente.
         if root is not None:
             recorrer(root.left)
             print(root.other_values['numero'], '-', root.other_values['nombre'])
             recorrer(root.right)
     recorrer(arbol.root)
 
-
-# Toma los tipos del atacante y muestra Pokémon con alguna debilidad coincidente.
-# Parámetro arbol: árbol que se consulta o construye.
+# Recibe el nombre de un atacante. Busca sus tipos y muestra los Pokémon que tienen debilidad frente
+# a alguno de esos tipos.
 def debiles_frente_a(arbol, nombre):
-    # busca el Pokémon, toma sus tipos y muestra los que son débiles a alguno de esos tipos
-    # Guarda en nodo el resultado de buscar en arbol; comprobá si existe antes de usarlo.
     nodo = arbol.search(nombre)
-    # Si nodo no existe, aplica el caso vacío o el final de esta búsqueda.
     if nodo is None:
         print('No se encontró a', nombre)
-        # Termina esta llamada sin entregar un valor explícito.
         return
-    # Guarda en tipos_ataque el dato de nodo.other_values ubicado en la posición o clave 'tipos'.
+    # Primero obtenemos los tipos del atacante. Después revisamos qué fichas tienen debilidad frente
+    # a alguno de ellos.
     tipos_ataque = nodo.other_values['tipos']
 
-    # Auxiliar recursivo: visita los subárboles y realiza la consulta definida en esta función.
-    # Parámetro root: raíz del árbol o subárbol que se está procesando.
     def recorrer(root):
-        # Procesa sólo nodos existentes; None representa un subárbol vacío.
-        # Continúa sólo si root contiene un dato o nodo existente.
         if root is not None:
             recorrer(root.left)
-            # Recorre tipos_ataque; en cada vuelta guarda el elemento en tipo.
-            # Recorre tipos_ataque; en cada vuelta tipo recibe el elemento correspondiente.
             for tipo in tipos_ataque:
-                # Ejecuta esta rama cuando se cumple: tipo in root.other_values['debilidades'].
+                # Si alguno de los ataques coincide con una debilidad, mostramos ese Pokémon una
+                # sola vez y dejamos de probar los otros tipos para esa ficha.
                 if tipo in root.other_values['debilidades']:
                     print(root.value)
-                    # Termina el ciclo actual: ya no necesita seguir revisando sus elementos.
                     break
             recorrer(root.right)
     print('Débiles frente a', nombre, '(' + ', '.join(tipos_ataque) + '):')
     recorrer(arbol.root)
 
-
-# Recorre el índice de tipos y muestra cuántos nombres contiene cada nodo.
-# Parámetro arbol: árbol que se consulta o construye.
+# Recorre los grupos de tipos y muestra cuántos nombres contiene cada uno. Un Pokémon de dos tipos
+# figura en ambos grupos.
 def mostrar_tipos_y_cantidad(arbol):
-    # Auxiliar recursivo: visita los subárboles y realiza la consulta definida en esta función.
-    # Parámetro root: raíz del árbol o subárbol que se está procesando.
     def recorrer(root):
-        # Procesa sólo nodos existentes; None representa un subárbol vacío.
-        # Continúa sólo si root contiene un dato o nodo existente.
         if root is not None:
             recorrer(root.left)
             print(root.value, ':', len(root.other_values))
             recorrer(root.right)
     recorrer(arbol.root)
 
-
-# Suma los registros cuyo campo booleano cumple la condición; en un árbol vacío devuelve cero.
-# Parámetro arbol: árbol que se consulta o construye.
+# Recibe el árbol y el campo mega o gigamax. Devuelve cuántos Pokémon tienen ese dato en True.
 def contar(arbol, campo):
-    # cuenta los Pokémons donde el campo ('mega' o 'gigamax') es True
-    # Auxiliar recursivo: visita los subárboles y realiza la consulta definida en esta función.
-    # Parámetro root: raíz del árbol o subárbol que se está procesando.
     def recorrer(root):
-        # Caso base: el subárbol vacío detiene esta rama de la recursión.
-        # Si root no existe, aplica el caso vacío o el final de esta búsqueda.
         if root is None:
-            # Entrega a quien llamó la función 0.
             return 0
-        # Guarda en cantidad la suma de los resultados recursivos de las dos ramas.
+        # Contamos primero lo encontrado en las dos ramas. Después sumamos uno si este Pokémon tiene
+        # la forma especial pedida.
         cantidad = recorrer(root.left) + recorrer(root.right)
-        # Ejecuta esta rama cuando se cumple: root.other_values[campo].
         if root.other_values[campo]:
-            # Incrementa cantidad en uno por el elemento que acaba de cumplir la condición.
             cantidad += 1
-        # Entrega a quien llamó la función cantidad.
         return cantidad
-    # Entrega a quien llamó la función el resultado de recorrer con los argumentos indicados.
     return recorrer(arbol.root)
 
-
-# ---------------------------------------------------------------
-# Programa principal
-# ---------------------------------------------------------------
 print('Pokémons cargados:', len(pokemons))
 
 print('\n--- Datos de un Pokémon por número (25) ---')
@@ -212,9 +173,6 @@ buscar_por_proximidad(arbol_nombres, 'bul')
 print('--- Datos por nombre, búsqueda por proximidad ("char") ---')
 buscar_por_proximidad(arbol_nombres, 'char')
 
-# Recorre ['fantasma', 'fuego', 'acero', 'eléctrico']; en cada vuelta guarda el elemento en tipo.
-# Recorre ['fantasma', 'fuego', 'acero', 'eléctrico']; en cada vuelta tipo recibe el elemento
-# correspondiente.
 for tipo in ['fantasma', 'fuego', 'acero', 'eléctrico']:
     print('\n--- Pokémons de tipo', tipo, '---')
     nombres_por_tipo(arbol_tipos, tipo)
@@ -228,9 +186,6 @@ listar_ascendente(arbol_nombres)
 print('\n--- Listado por nivel (por nombre) ---')
 arbol_nombres.by_level()
 
-# Recorre ['Jolteon', 'Lycanroc', 'Tyrantrum']; en cada vuelta guarda el elemento en atacante.
-# Recorre ['Jolteon', 'Lycanroc', 'Tyrantrum']; en cada vuelta atacante recibe el elemento
-# correspondiente.
 for atacante in ['Jolteon', 'Lycanroc', 'Tyrantrum']:
     print()
     debiles_frente_a(arbol_nombres, atacante)

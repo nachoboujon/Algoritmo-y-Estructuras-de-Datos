@@ -1,15 +1,27 @@
-# -*- coding: utf-8 -*-
-# ALGORITMOS Y ESTRUCTURAS DE DATOS
-# Atención de pedidos según prioridad.
-# Origen: codigo/heap/heap_5.py
+# EJERCICIO
+# Atender primero los pedidos más urgentes
 #
-# Objetivo: Asigna prioridades 3, 2 y 1 según general, planeta o descripción; atiende primero la
-# mayor y registra los pedidos en una bitácora.
+# PARA QUÉ SIRVE
+# Asignar una urgencia a cada pedido y atender antes los que tengan mayor prioridad.
 #
-# Edición de estudio: se agregan explicaciones sin modificar las instrucciones ejecutables.
-# Las notas ERROR PREVIO / OBSERVACIÓN describen limitaciones del material original.
+# DATOS QUE USA
+# Cada Pedido guarda general, planeta y descripción. Las reglas asignan prioridad 3 (alta), 2
+# (media) o 1 (baja).
+#
+# IDEA PARA ENTENDERLO
+# Un heap máximo mantiene arriba el pedido de mayor prioridad para poder retirarlo primero. No
+# ordena toda la lista por completo.
+#
+# QUÉ VAS A VER
+# Se imprime el orden de atención y una bitácora, que es la lista de pedidos ya atendidos.
+#
+# EJEMPLO PARA SEGUIRLO
+# Si dos pedidos tienen la misma prioridad, este código no asegura que salga primero el que llegó
+# antes.
+#
 
-# Localiza las estructuras del tema para ejecutar este archivo desde cualquier carpeta.
+# PREPARACIÓN. Estas líneas permiten encontrar las clases auxiliares de este tema. No resuelven el
+# ejercicio; el trabajo con los datos empieza después de los imports.
 from pathlib import Path as _RutaProyecto
 import sys as _sistema
 _carpeta_tema = _RutaProyecto(__file__).resolve().parents[1]
@@ -17,11 +29,12 @@ _sistema.path.insert(0, str(_carpeta_tema / "estructuras"))
 
 from heap_pedidos import HeapMax, Pedido
 
-# Inicialización de la cola de prioridad y la bitácora
-cola_prioridad = HeapMax() 
-bitacora = []  
+# PASO 1. Preparamos la cola de urgencias. bitacora guardará los pedidos una vez atendidos.
+cola_prioridad = HeapMax()
+bitacora = []
 
-# Agregar algunos pedidos
+# Cada pedido es una ficha con solicitante, planeta y descripción. Las reglas de abajo leen esos
+# tres campos.
 pedidos = [
     Pedido("Gran Inquisidor", "Lothal", "Necesito ayuda con Hera Syndulla."),
     Pedido("Agente Kallus", "Imperial", "Requiere apoyo para el Destructor Estelar."),
@@ -29,37 +42,41 @@ pedidos = [
     Pedido("General Tarkin", "Alderaan", "Necesito información sobre los rebeldes.")
 ]
 
-# Determinar la prioridad y agregar a la cola
+# PASO 2. Calculamos la urgencia de cada pedido. Las reglas se prueban en orden: la primera que
+# coincide decide la prioridad.
 for pedido in pedidos:
-    # Las reglas se evalúan de arriba hacia abajo: la primera coincidencia determina la prioridad
-    # del pedido.
     if (pedido.general == "Gran Inquisidor" or
         pedido.planeta == "Lothal" or
         "Hera Syndulla" in pedido.descripcion):
-        prioridad = 3  # Alta prioridad
+        # Se cumple alguna condición urgente: este pedido debe salir antes que los de prioridad 2 o
+        # 1.
+        prioridad = 3
     elif (pedido.general == "Agente Kallus" or
           "Destructor Estelar" in pedido.descripcion or
           "AT-AT" in pedido.descripcion):
-        prioridad = 2  # Media prioridad
+        # No entró en la regla urgente, pero sí en la intermedia. Los demás pedidos quedarán con
+        # prioridad 1.
+        prioridad = 2
     else:
-        prioridad = 1  # Baja prioridad
+        prioridad = 1
 
-    # Se almacena (prioridad, Pedido). Un valor de prioridad más alto se atiende primero.
+    # Guardamos juntos la urgencia y la ficha. El heap conserva arriba una de las fichas con
+    # prioridad más alta.
     cola_prioridad.arrive(pedido, prioridad)
 
-# Atender los pedidos
 print("Atendiendo pedidos:")
 for _ in range(len(pedidos)):
-    # La extracción devuelve la prioridad en [0] y el objeto Pedido en [1]. Los empates no
-    # garantizan orden de llegada.
+    # PASO 3. Cada extracción devuelve (prioridad, pedido). Por eso usamos [1] para acceder a la
+    # ficha y no al número de urgencia.
     pedido_atendido = cola_prioridad.atention()
     if pedido_atendido:
-        bitacora.append(pedido_atendido[1])  # Almacenar solo el pedido en la bitácora
+        # Registramos el pedido ya atendido. La bitácora permite mostrar después el orden real en
+        # que salieron.
+        bitacora.append(pedido_atendido[1])
         print(f"Pedido atendido: {pedido_atendido[1]}")
     else:
         print("No hay más pedidos para atender.")
 
-# Mostrar la bitácora
 print("Bitácora de pedidos atendidos:")
 for pedido in bitacora:
     print(pedido)

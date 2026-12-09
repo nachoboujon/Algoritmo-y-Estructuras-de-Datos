@@ -1,47 +1,47 @@
-# -*- coding: utf-8 -*-
-# ALGORITMOS Y ESTRUCTURAS DE DATOS
-# Cola FIFO auxiliar de grafos.
-# Origen: codigo/grafo/cola.py
+# ESTRUCTURA AUXILIAR
+# Cola: una fila de espera
 #
-# Objetivo: Se usa para guardar los vértices pendientes en el recorrido en amplitud.
+# PARA QUÉ SIRVE
+# Guarda datos para atenderlos en el mismo orden en que llegaron. Ejemplo: entran Ana y Luis; sale
+# primero Ana. En árboles y grafos permite visitar primero los puntos más cercanos al inicio.
 #
-# Edición de estudio: se agregan explicaciones sin modificar las instrucciones ejecutables.
-# Las notas ERROR PREVIO / OBSERVACIÓN describen limitaciones del material original.
+# CÓMO LEERLA
+# arrive agrega al final; attention retira del principio. Esta clase no decide prioridades:
+# respeta el orden de llegada.
+#
 
-
-
-# Cola FIFO: el primer elemento que entra es el primero que sale.
 class Queue:
 
-    # Crea una lista interna vacía para almacenar los elementos de la estructura.
+    # Crea una fila vacía. self.__elements es la lista donde se guardarán los datos mientras
+    # esperan.
     def __init__(self):
         self.__elements = []
 
-    # Encola element al final para mantener el orden FIFO.
+    # Recibe un dato y lo pone al final de la fila. Los datos que ya estaban siguen delante de él.
     def arrive(self, element):
         self.__elements.append(element)
 
-    # Retira y devuelve el primer elemento de la cola (FIFO), o None si está vacía. pop(0) desplaza
-    # el resto y cuesta O(n).
+    # Retira y devuelve el primero de la fila. Por ejemplo, si entraron Ana y Luis, sale Ana. Con la
+    # fila vacía devuelve None.
     def attention(self):
         if len(self.__elements) > 0:
             return self.__elements.pop(0)
         else:
             return None
-    
-    # Devuelve la cantidad actual de elementos de la estructura en O(1).
+
+    # Devuelve cuántos datos siguen esperando en la fila.
     def size(self):
         return len(self.__elements)
 
-    # Consulta el primer elemento de la cola sin retirarlo; devuelve None si está vacía.
+    # Mira quién está primero, sin sacarlo. Con la fila vacía devuelve None.
     def on_front(self):
         if len(self.__elements) > 0:
             return self.__elements[0]
         else:
             return None
-    
-    # Retira el frente y lo agrega al final si no es None. No permite distinguir un None guardado de
-    # una cola vacía.
+
+    # Saca al primero y lo coloca al final. Sirve para darle turno después a los demás. Esta versión
+    # no vuelve a guardar un dato que sea None.
     def move_to_end(self):
         element = self.attention()
         if element is not None:

@@ -1,12 +1,34 @@
-# Fuente: https://github.com/EllianaDuarte11/Algoritmos-2026/blob/bdd8b725f2b897c67d4d68cbaa39deae7cabe2f4/ejercicio_5.Arbol.py
-# Guía y reparaciones: consultar el README del tema y 00_documentacion/ORIGEN_Y_VARIANTES.md en la raíz.
-# EXPLICACIÓN EN ESPAÑOL
-# Organiza héroes y villanos en un árbol AVL por nombre.
-# Origen: ejercicio_5.Arbol.py
-# Los comentarios explican el código; las reparaciones están detalladas en CAMBIOS.md.
+# EJERCICIO
+# Consultar héroes y villanos
+#
+# PARA QUÉ SIRVE
+# Guardar personajes por nombre para listarlos, buscarlos, corregir un nombre y separarlos en dos
+# grupos.
+#
+# DATOS QUE USA
+# PERSONAJES tiene parejas (nombre, es_villano). True significa villano y False significa héroe.
+#
+# IDEA PARA ENTENDERLO
+# El nombre decide dónde se guarda cada registro en el árbol. AVL significa que el árbol acomoda
+# sus ramas para que las búsquedas no tengan que recorrer una cadena demasiado larga.
+#
+# QUÉ VAS A VER
+# Se muestran villanos, héroes con C, cantidad de héroes y dos árboles separados. También se
+# cambia Dr. Strange por Doctor Strange.
+#
+# EJEMPLO PARA SEGUIRLO
+# Buscar "strange" encuentra Dr. Strange porque comprueba una parte del nombre, sin distinguir
+# mayúsculas.
+#
 
-# Carga BinaryTree desde tree para reutilizar sus operaciones.
-# Localiza las estructuras del tema para ejecutar este archivo desde cualquier carpeta.
+# NOMBRES QUE APARECEN EN EL CÓDIGO
+# root: nodo desde el que estamos trabajando; left: su hijo izquierdo; right: su hijo derecho.
+# value: el valor usado para ordenar; other_value u other_values: su ficha con más información.
+# Cuando una función se llama a sí misma con un hijo, repite la misma tarea en esa rama menor.
+#
+
+# PREPARACIÓN. Estas líneas permiten encontrar las clases auxiliares de este tema. No resuelven el
+# ejercicio; el trabajo con los datos empieza después de los imports.
 from pathlib import Path as _RutaProyecto
 import sys as _sistema
 _carpeta_tema = _RutaProyecto(__file__).resolve().parents[1]
@@ -14,8 +36,6 @@ _sistema.path.insert(0, str(_carpeta_tema / "estructuras"))
 
 from arbol_avl_catalogos import BinaryTree
 
-
-# Agrega consultas de héroes y villanos a las operaciones heredadas del árbol.
 class ArbolMCU(BinaryTree):
     """
     Árbol AVL de tree.py. Cada nodo guarda el nombre (clave) y
@@ -23,138 +43,98 @@ class ArbolMCU(BinaryTree):
     (es la misma convención que usan inorden_villain, postorden_hero, etc. de tree.py).
     """
 
-    # Prepara los datos del registro y los inserta en el árbol con su clave.
+    # Recibe el nombre y la información del personaje o criatura. Prepara su ficha y la agrega al
+    # árbol para consultarla después.
     def cargar(self, nombre, es_villano):
-        # Inserta la clave nombre y, si se indica, conserva sus datos asociados en el árbol.
+        # El nombre sirve para ordenar. Junto a él guardamos si el personaje es villano para poder
+        # filtrar después.
         self.insert_node(nombre, {'is_villain': es_villano})
 
-    # b. villanos ordenados alfabéticamente (inorden).
-    # Filtra villanos durante el recorrido inorden; la versión base original no llama al auxiliar.
+    # Muestra sólo los villanos de A a Z. Primero visita nombres anteriores, después comprueba el
+    # personaje actual y luego los posteriores.
     def inorden_villain(self):
-        # Auxiliar recursivo: visita los subárboles y realiza la consulta definida en esta función.
-        # Parámetro root: raíz del árbol o subárbol que se está procesando.
         def recorrer(root):
-            # Procesa sólo nodos existentes; None representa un subárbol vacío.
-            # Continúa sólo si root contiene un dato o nodo existente.
             if root is not None:
                 recorrer(root.left)
-                # Ejecuta esta rama cuando se cumple: root.other_values['is_villain'].
+                # Sólo imprimimos si la ficha indica villano. Los héroes se recorren igualmente,
+                # pero no se muestran en esta consulta.
                 if root.other_values['is_villain']:
                     print(root.value)
                 recorrer(root.right)
         recorrer(self.root)
 
-    # c, d y f se resuelven con los métodos que ya están en tree.py:
-    #   inorden_hero_star_with('C')  -> héroes que empiezan con C
-    #   count_heroes()               -> cantidad de héroes
-    #   postorden_hero()             -> héroes en orden descendente (derecha - raíz - izquierda)
-
-    # e. búsqueda por proximidad: devuelve los nombres que contienen el texto
-    # Recorre todos los nombres y encuentra los que contienen el fragmento sin distinguir mayúsculas.
-    # Parámetro texto: cadena de entrada cuyos caracteres se contarán.
+    # Recibe un fragmento, por ejemplo "strange". Revisa los nombres sin distinguir mayúsculas y
+    # devuelve la lista de nombres que lo contienen.
     def buscar_por_proximidad(self, texto):
-        # Inicializa encontrados como lista vacía para acumular elementos.
-        # Guarda en encontrados una lista vacía.
         encontrados = []
 
-        # Auxiliar recursivo: visita los subárboles y realiza la consulta definida en esta función.
-        # Parámetro root: raíz del árbol o subárbol que se está procesando.
         def recorrer(root):
-            # Procesa sólo nodos existentes; None representa un subárbol vacío.
-            # Continúa sólo si root contiene un dato o nodo existente.
             if root is not None:
                 recorrer(root.left)
-                # Ejecuta esta rama cuando se cumple: texto.lower() in root.value.lower().
+                # Comparamos en minúsculas: "strange" coincide con "Dr. Strange". Usamos in porque
+                # puede aparecer en cualquier parte del nombre.
                 if texto.lower() in root.value.lower():
-                    # Agrega root.value al final de encontrados.
                     encontrados.append(root.value)
                 recorrer(root.right)
         recorrer(self.root)
-        # Entrega a quien llamó la función encontrados.
         return encontrados
 
-    # e. como el nombre es la clave del árbol, cambiarlo implica eliminar el nodo y volver a insertarlo
-    # Cambia una clave eliminando el nodo anterior y reinsertando sus datos con el nombre nuevo.
+    # Recibe nombre actual y nombre nuevo. Devuelve True si pudo cambiarlo y False si el anterior no
+    # existía. Conserva la ficha del personaje.
     def modificar_nombre(self, nombre_actual, nombre_nuevo):
-        # Desempaqueta el resultado en nombre, datos, respetando ese mismo orden.
+        # No cambiamos el nombre en su lugar: eso podría romper el orden. Primero quitamos el
+        # registro y luego lo insertamos con el nuevo nombre.
         nombre, datos = self.delete_node(nombre_actual)
-        # Continúa sólo si nombre contiene un dato o nodo existente.
         if nombre is not None:
-            # Inserta la clave nombre_nuevo y, si se indica, conserva sus datos asociados en el árbol.
             self.insert_node(nombre_nuevo, datos)
-            # Entrega a quien llamó la función True, para activar esta condición.
             return True
-        # Entrega a quien llamó la función False, para desactivar esta condición.
         return False
 
-    # g. bosque: un árbol con los héroes y otro con los villanos
-    # Separa los registros en dos árboles: uno de héroes y otro de villanos.
+    # Devuelve dos árboles nuevos: el primero contiene sólo héroes y el segundo sólo villanos. El
+    # árbol original se conserva.
     def generar_bosque(self):
-        # Guarda en heroes el resultado de ArbolMCU con los argumentos indicados.
         heroes = ArbolMCU()
-        # Guarda en villanos el resultado de ArbolMCU con los argumentos indicados.
         villanos = ArbolMCU()
 
-        # Auxiliar recursivo: visita los subárboles y realiza la consulta definida en esta función.
-        # Parámetro root: raíz del árbol o subárbol que se está procesando.
         def recorrer(root):
-            # Procesa sólo nodos existentes; None representa un subárbol vacío.
-            # Continúa sólo si root contiene un dato o nodo existente.
             if root is not None:
                 recorrer(root.left)
-                # Guarda en destino una de dos alternativas, según se cumpla
-                # root.other_values['is_villain'].
+                # Elegimos en cuál de los dos árboles se copiará el personaje según su ficha.
                 destino = villanos if root.other_values['is_villain'] else heroes
-                # Inserta la clave root.value y, si se indica, conserva sus datos asociados en el árbol.
                 destino.insert_node(root.value, dict(root.other_values))
                 recorrer(root.right)
         recorrer(self.root)
-        # Devuelve juntos, en este orden: heroes, villanos.
         return heroes, villanos
 
-    # g.I
-    # Suma uno por cada nodo mediante recursividad; un subárbol vacío aporta cero.
+    # Devuelve cuántos personajes hay. Cada nodo aporta uno y cada rama vacía aporta cero.
     def contar_nodos(self):
-        # Suma los registros cuyo campo booleano cumple la condición; en un árbol vacío devuelve cero.
-        # Parámetro root: raíz del árbol o subárbol que se está procesando.
         def contar(root):
-            # Caso base: el subárbol vacío detiene esta rama de la recursión.
-            # Si root no existe, aplica el caso vacío o el final de esta búsqueda.
             if root is None:
-                # Entrega a quien llamó la función 0.
                 return 0
-            # Entrega a quien llamó la función el cálculo contar(root.left) + 1 + contar(root.right).
+            # Contamos los de la izquierda, sumamos este personaje y contamos los de la derecha. Una
+            # rama vacía devuelve 0.
             return contar(root.left) + 1 + contar(root.right)
-        # Entrega a quien llamó la función el resultado de contar con los argumentos indicados.
         return contar(self.root)
 
-    # g.II
-    # Recorre izquierda, raíz y derecha para imprimir los nombres en orden ascendente.
+    # Muestra todos los nombres de A a Z, aprovechando el orden que ya tiene el árbol.
     def listar_alfabetico(self):
-        # Auxiliar recursivo: visita los subárboles y realiza la consulta definida en esta función.
-        # Parámetro root: raíz del árbol o subárbol que se está procesando.
         def recorrer(root):
-            # Procesa sólo nodos existentes; None representa un subárbol vacío.
-            # Continúa sólo si root contiene un dato o nodo existente.
             if root is not None:
                 recorrer(root.left)
                 print(root.value)
                 recorrer(root.right)
         recorrer(self.root)
 
-
-# Datos de entrada: registros que se cargarán o consultarán en el ejercicio.
-# Guarda en PERSONAJES una lista con los datos iniciales de este bloque.
+# DATOS DEL EJEMPLO. En cada pareja, False marca héroe y True marca villano. Dr. Strange está
+# escrito así a propósito para corregirlo más abajo.
 PERSONAJES = [
-    # héroes
     ('Iron Man', False), ('Captain America', False), ('Thor', False), ('Hulk', False),
     ('Black Widow', False), ('Hawkeye', False), ('Spider-Man', False), ('Black Panther', False),
     ('Ant-Man', False), ('Wasp', False), ('Captain Marvel', False), ('Scarlet Witch', False),
     ('Vision', False), ('Falcon', False), ('Winter Soldier', False), ('War Machine', False),
     ('Star-Lord', False), ('Gamora', False), ('Drax', False), ('Rocket Raccoon', False),
     ('Groot', False), ('Shang-Chi', False), ('Wong', False),
-    ('Dr. Strange', False),          # <- mal cargado a propósito (punto e)
-    # villanos
+    ('Dr. Strange', False),
     ('Thanos', True), ('Loki', True), ('Ultron', True), ('Red Skull', True), ('Hela', True),
     ('Killmonger', True), ('Ronan', True), ('Ego', True), ('Vulture', True), ('Mysterio', True),
     ('Kang', True), ('Dormammu', True), ('Kaecilius', True), ('Yellowjacket', True),
@@ -162,14 +142,10 @@ PERSONAJES = [
     ('Ebony Maw', True), ('Zemo', True), ('Malekith', True), ('Crossbones', True),
 ]
 
-
-# Programa principal: estas instrucciones se ejecutan al abrir este archivo como programa.
-# Ejecuta la demostración sólo cuando este archivo se abre como programa principal.
+# EJECUCIÓN DEL EJEMPLO. Cargamos los datos y llamamos a las consultas. Al importar este archivo
+# desde otro, este bloque no se ejecuta.
 if __name__ == '__main__':
-    # Guarda en arbol el resultado de ArbolMCU con los argumentos indicados.
     arbol = ArbolMCU()
-    # Recorre PERSONAJES; en cada vuelta guarda el elemento en (nombre, es_villano).
-    # Recorre PERSONAJES; en cada vuelta (nombre, es_villano) recibe el elemento correspondiente.
     for nombre, es_villano in PERSONAJES:
         arbol.cargar(nombre, es_villano)
 
@@ -183,9 +159,7 @@ if __name__ == '__main__':
     print(arbol.count_heroes())
 
     print('\n--- e. Búsqueda por proximidad "strange" ---')
-    # Recorre las posiciones indicadas por arbol.buscar_por_proximidad('strange').
-    # Recorre arbol.buscar_por_proximidad('strange'); en cada vuelta nombre recibe el elemento
-    # correspondiente.
+    # Buscamos el nombre incompleto y reemplazamos cada coincidencia por Doctor Strange.
     for nombre in arbol.buscar_por_proximidad('strange'):
         print('encontrado:', nombre)
         arbol.modificar_nombre(nombre, 'Doctor Strange')
@@ -195,7 +169,8 @@ if __name__ == '__main__':
     arbol.postorden_hero()
 
     print('\n--- g. Bosque ---')
-    # Desempaqueta el resultado en heroes, villanos, respetando ese mismo orden.
+    # La función devuelve dos árboles separados; guardamos cada uno para contarlo y mostrarlo por su
+    # cuenta.
     heroes, villanos = arbol.generar_bosque()
     print('Nodos del árbol de héroes:', heroes.contar_nodos())
     print('Nodos del árbol de villanos:', villanos.contar_nodos())

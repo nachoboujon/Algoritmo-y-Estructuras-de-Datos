@@ -97,3 +97,7 @@ La primera columna conserva el nombre anterior del archivo; la segunda indica su
 ## Actualización del catálogo Pokémon
 
 Se sustituyó el archivo de datos JSON por `01_arboles/datos/catalogo_pokemon.py` y se renombró el ejercicio a `11_catalogo_pokemon_tipos.py`. Los 127 registros se conservaron sin cambios y la salida completa antes/después coincide.
+
+## Comentarios para leer los ejercicios
+
+Se reescribieron los comentarios de los 38 archivos Python: objetivo, datos, pasos y ejemplo en los 19 ejercicios; propósito de operaciones en sus estructuras auxiliares; significado de los campos en los datos. Se quitaron comentarios repetidos o que sólo traducían la instrucción. Se verificó que los 38 árboles sintácticos (AST) fueran idénticos a los de antes, ignorando comentarios y posiciones de línea, y que todos los archivos compilaran. Esta edición cambia explicaciones, no las instrucciones ejecutables ni sus errores previos.

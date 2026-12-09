@@ -1,15 +1,34 @@
-# -*- coding: utf-8 -*-
-# ALGORITMOS Y ESTRUCTURAS DE DATOS
-# Construcción de un árbol de Huffman.
-# Origen: codigo/arbol/arbol_24.py
+# EJERCICIO
+# Crear códigos de Huffman
 #
-# Objetivo: Cuenta caracteres, une las dos frecuencias mínimas mediante heapq y genera códigos
-# binarios. Muestra códigos; no implementa compresión de archivos ni decodificación.
+# PARA QUÉ SIRVE
+# Asignar una secuencia de ceros y unos a cada letra de un texto, procurando usar menos bits para
+# las letras más frecuentes.
 #
-# Edición de estudio: se agregan explicaciones sin modificar las instrucciones ejecutables.
-# Las notas ERROR PREVIO / OBSERVACIÓN describen limitaciones del material original.
+# DATOS QUE USA
+# Se usa la frase escrita dentro de main. También cuentan los espacios y los signos.
+#
+# IDEA PARA ENTENDERLO
+# Primero se cuenta cada carácter. Después se unen repetidamente los dos grupos menos frecuentes
+# hasta formar un árbol.
+#
+# QUÉ VAS A VER
+# La salida es una tabla de carácter y código. El programa no guarda un archivo comprimido ni
+# incluye la función que lo descomprime.
+#
+# EJEMPLO PARA SEGUIRLO
+# Al bajar por una rama izquierda se agrega 0; al bajar por una derecha se agrega 1. El camino
+# completo hasta una letra es su código.
+#
 
-# Localiza las estructuras del tema para ejecutar este archivo desde cualquier carpeta.
+# NOMBRES QUE APARECEN EN EL CÓDIGO
+# root: nodo desde el que estamos trabajando; left: su hijo izquierdo; right: su hijo derecho.
+# value: el valor usado para ordenar; other_value u other_values: su ficha con más información.
+# Cuando una función se llama a sí misma con un hijo, repite la misma tarea en esa rama menor.
+#
+
+# PREPARACIÓN. Estas líneas permiten encontrar las clases auxiliares de este tema. No resuelven el
+# ejercicio; el trabajo con los datos empieza después de los imports.
 from pathlib import Path as _RutaProyecto
 import sys as _sistema
 _carpeta_tema = _RutaProyecto(__file__).resolve().parents[1]
@@ -18,80 +37,81 @@ _sistema.path.insert(0, str(_carpeta_tema / "estructuras"))
 import heapq
 from collections import Counter
 
-# Nodo de Huffman: char identifica la hoja, freq mide su frecuencia y left/right guardan los hijos.
 class HuffmanNode:
-    # Guarda el carácter y su frecuencia; comienza sin hijos. char=None se usa para nodos internos.
+    # Crea un nodo con su carácter y cantidad de apariciones. Sus dos hijos empiezan vacíos.
     def __init__(self, char: str, freq: int):
-        self.char = char  # Carácter
-        self.freq = freq  # Frecuencia del carácter
-        self.left = None  # Hijo izquierdo
-        self.right = None  # Hijo derecho
+        self.char = char
+        self.freq = freq
+        self.left = None
+        self.right = None
 
-    # Permite usar nodos en heapq: compara frecuencias y, ante empate, los caracteres cuando están
-    # disponibles.
+    # Permite comparar dos nodos cuando heapq elige el menor. Compara frecuencias y usa el carácter
+    # como desempate cuando puede.
     def __lt__(self, other):
-        # Comparar nodos por frecuencia, y por carácter en caso de empate
         if self.freq == other.freq:
             if self.char is not None and other.char is not None:
                 return self.char < other.char
-            return self.char is not None  # True si self tiene carácter, False si no
+            return self.char is not None
         return self.freq < other.freq
 
-# Construye y recorre el árbol de códigos prefijos; los símbolos son hojas y los nodos internos
-# suman frecuencias.
 class HuffmanTree:
-    # Inicializa root=None hasta construir el árbol a partir de las frecuencias.
+    # Empieza con un árbol sin nodos. construir_arbol lo llenará cuando reciba las frecuencias.
     def __init__(self):
-        self.root = None  # Raíz del árbol
+        self.root = None
 
-    # Recibe un diccionario de frecuencias no vacío; une los dos nodos menos frecuentes hasta
-    # guardar la raíz del árbol.
+    # Recibe las cantidades por carácter y guarda el árbol completo en self.root. Requiere que haya
+    # al menos un carácter.
     def construir_arbol(self, frecuencias: dict):
-        # Crear una lista de nodos de Huffman
+        # PASO 1. Creamos un nodo por carácter, acompañado de cuántas veces aparece. heapq permite
+        # sacar primero el que tiene menor frecuencia.
         heap = [HuffmanNode(char, freq) for char, freq in frecuencias.items()]
-        # heapq mantiene en la raíz el nodo de frecuencia mínima para combinar siempre los dos menos
-        # frecuentes.
         heapq.heapify(heap)
 
-        # Cada unión reduce en uno la cantidad de árboles y suma las frecuencias de sus raíces.
+        # PASO 2. Mientras haya más de un árbol, sacamos los dos menos frecuentes y los unimos. Así
+        # las letras frecuentes tienden a quedar con caminos más cortos.
         while len(heap) > 1:
             izquierda = heapq.heappop(heap)
             derecha = heapq.heappop(heap)
 
+            # El padre representa al grupo completo: su frecuencia es la suma de los dos grupos que
+            # une. No representa una letra, por eso usa None.
             nodo_padre = HuffmanNode(None, izquierda.freq + derecha.freq)
             nodo_padre.left = izquierda
             nodo_padre.right = derecha
 
             heapq.heappush(heap, nodo_padre)
 
-        # CASO LÍMITE: si el texto es vacío no hay posición 0; el código original necesita ese
-        # control.
-        self.root = heap[0]  # La raíz del árbol es el único nodo restante
+        # Al terminar queda un solo árbol. OJO: si no había caracteres, la lista estaría vacía y
+        # esta línea fallaría.
+        self.root = heap[0]
 
-    # Devuelve un diccionario carácter -> cadena de bits, recorriendo el árbol desde la raíz.
+    # Devuelve un diccionario: cada clave es un carácter y cada valor es su camino de ceros y unos.
     def generar_codigos(self):
         codigos = {}
         self._generar_codigos_recursivo(self.root, "", codigos)
         return codigos
 
-    # Acumula 0 al ir a la izquierda y 1 a la derecha; al llegar a una hoja guarda su código en
-    # codigos.
+    # Recibe el nodo actual, el camino acumulado y el diccionario de resultados. Avanza por las
+    # ramas hasta encontrar letras y guardar sus códigos.
     def _generar_codigos_recursivo(self, nodo, codigo_actual, codigos):
         if nodo is not None:
-            if nodo.char is not None:  # Es un nodo hoja
-                # Con un único símbolo distinto el código queda vacío; hace falta acordar un código
-                # como 0 para ese caso especial.
+            if nodo.char is not None:
+                # Llegamos a una letra: el camino de ceros y unos acumulado es el código que le
+                # corresponde. Con una sola letra distinta, esta versión produciría un código vacío.
                 codigos[nodo.char] = codigo_actual
+            # PASO 3. Bajamos por las ramas: agregamos 0 al tomar la izquierda y 1 al tomar la
+            # derecha. Cada llamada sigue desde el camino que recibió.
             self._generar_codigos_recursivo(nodo.left, codigo_actual + "0", codigos)
             self._generar_codigos_recursivo(nodo.right, codigo_actual + "1", codigos)
 
-# Devuelve Counter(texto): cuántas veces aparece cada carácter, incluyendo espacios, tildes y
-# signos.
+# Recibe un texto y devuelve cuántas veces aparece cada carácter. Por ejemplo, aba tiene dos a y una
+# b.
 def calcular_frecuencias(texto: str) -> dict:
+    # Por ejemplo, Counter("aba") produce dos apariciones de a y una de b.
     return Counter(texto)
 
-# Ejecuta la demostración de Huffman: cuenta frecuencias, construye el árbol e imprime los códigos
-# de cada carácter.
+# Ejecuta el ejemplo de Huffman: elige un texto, cuenta sus caracteres, construye el árbol y muestra
+# la tabla de códigos.
 def main():
     texto = "este es un ejemplo de texto, para generar un árbol de Huffman."
     frecuencias = calcular_frecuencias(texto)

@@ -1,31 +1,10 @@
-# Fuente: https://github.com/EllianaDuarte11/Algoritmos-2026/blob/bdd8b725f2b897c67d4d68cbaa39deae7cabe2f4/starwars_data.py
-# Guía y reparaciones: consultar el README del tema y 00_documentacion/ORIGEN_Y_VARIANTES.md en la raíz.
-# EXPLICACIÓN EN ESPAÑOL
-# Contiene personajes y relaciones ponderadas por episodios compartidos.
-# Origen: starwars_data.py
-# Los comentarios explican el código; las reparaciones están detalladas en CAMBIOS.md.
+# DATOS DE PERSONAJES Y RELACIONES
+# Este archivo guarda los nombres y las conexiones del ejercicio de Star Wars.
+# personajes: nombres que el ejercicio convierte en puntos del grafo.
+# relaciones: cada entrada indica (personaje inicial, personaje final, episodios compartidos).
+# Por ejemplo, un peso 7 significa que esos dos personajes comparten siete episodios.
+# Al importar estos datos, el ejercicio construye el grafo y hace sus consultas.
 
-# Estos registros son datos de entrada, no funciones: las listas agrupan registros
-# y cada diccionario asocia nombres de campos con sus valores.
-# True/False son indicadores; None representa un valor ausente.
-
-# Datos de Star Wars para el grafo.
-# Episodios (I a IX) en los que aparece cada personaje; de ahí salen los pesos de las aristas:
-#   peso de la arista = cantidad de episodios en los que aparecieron juntos los dos personajes
-#   Luke Skywalker  3, 4, 5, 6, 7, 8, 9
-#   Darth Vader     3, 4, 5, 6
-#   Yoda            1, 2, 3, 5, 6, 8
-#   Boba Fett       2, 5, 6
-#   C-3PO           1, 2, 3, 4, 5, 6, 7, 8, 9
-#   Leia            3, 4, 5, 6, 7, 8, 9
-#   Rey             7, 8, 9
-#   Kylo Ren        7, 8, 9
-#   Chewbacca       3, 4, 5, 6, 7, 8, 9
-#   Han Solo        4, 5, 6, 7, 9
-#   R2-D2           1, 2, 3, 4, 5, 6, 7, 8, 9
-#   BB-8            7, 8, 9
-
-# Guarda en personajes una lista con los datos iniciales de este bloque.
 personajes = [
     'Luke Skywalker',
     'Darth Vader',
@@ -41,8 +20,6 @@ personajes = [
     'BB-8',
 ]
 
-# (personaje 1, personaje 2, episodios en común)
-# Guarda en relaciones una lista con los datos iniciales de este bloque.
 relaciones = [
     ('Luke Skywalker', 'Darth Vader', 4),
     ('Luke Skywalker', 'Yoda', 4),

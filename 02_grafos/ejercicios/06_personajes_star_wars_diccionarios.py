@@ -1,15 +1,33 @@
-# -*- coding: utf-8 -*-
-# ALGORITMOS Y ESTRUCTURAS DE DATOS
-# Grafo de personajes y episodios compartidos.
-# Origen: codigo/grafo/grafo_parcial.py
+# EJERCICIO
+# Personajes y episodios compartidos
 #
-# Objetivo: Relaciona personajes con pesos de episodios; consulta el bosque mínimo, presencia de
-# Yoda y la arista de mayor peso. Algunas aristas originales se omiten por falta de vértices.
+# PARA QUÉ SIRVE
+# Representar relaciones entre personajes y encontrar qué pareja comparte más episodios.
 #
-# Edición de estudio: se agregan explicaciones sin modificar las instrucciones ejecutables.
-# Las notas ERROR PREVIO / OBSERVACIÓN describen limitaciones del material original.
+# DATOS QUE USA
+# Cada personaje es un punto. El peso de una conexión es la cantidad de episodios compartidos.
+#
+# IDEA PARA ENTENDERLO
+# Primero se cargan los personajes y sus relaciones; luego se obtiene un bosque mínimo y se
+# revisan las conexiones para hallar el mayor peso.
+#
+# QUÉ VAS A VER
+# Se muestra si Yoda aparece en el bosque y el número máximo de episodios con una pareja que lo
+# alcanza.
+#
+# EJEMPLO PARA SEGUIRLO
+# Hay nombres en conexiones que no se cargaron como puntos (Finn, Poe Dameron y Obi-Wan Kenobi).
+# Esas conexiones se omiten en esta versión.
+#
 
-# Localiza las estructuras del tema para ejecutar este archivo desde cualquier carpeta.
+# NOMBRES QUE APARECEN EN EL CÓDIGO
+# vértice: un punto de la red; arista: una conexión. En inglés aparecen como vertex y edge.
+# origin/origen es desde dónde salimos; destination/destino es a dónde queremos llegar.
+# weight/peso es el costo de una conexión; el costo de una ruta suma todas las que atraviesa.
+#
+
+# PREPARACIÓN. Estas líneas permiten encontrar las clases auxiliares de este tema. No resuelven el
+# ejercicio; el trabajo con los datos empieza después de los imports.
 from pathlib import Path as _RutaProyecto
 import sys as _sistema
 _carpeta_tema = _RutaProyecto(__file__).resolve().parents[1]
@@ -18,92 +36,85 @@ _sistema.path.insert(0, str(_carpeta_tema / "datos"))
 
 from grafo_diccionarios import Graph
 
-# A- Crear el grafo de personajes de Star Wars
 grafo_star_wars = Graph(dirigido=False)
 
-# Cargar personajes
+# PASO 1. Sólo estos nombres se crean como puntos de la red. Una conexión con un nombre ausente se
+# ignora.
 personajes = [
-    'Luke Skywalker', 'Darth Vader', 'Yoda', 'Boba Fett', 'C-3PO', 
+    'Luke Skywalker', 'Darth Vader', 'Yoda', 'Boba Fett', 'C-3PO',
     'Leia Organa', 'Rey', 'Kylo Ren', 'Chewbacca', 'Han Solo', 'R2-D2', 'BB-8'
 ]
 
 for personaje in personajes:
     grafo_star_wars.insert_vertice(personaje)
 
-# Agregar aristas con la cantidad de episodios en los que han aparecido juntos
+# Cada peso cuenta episodios compartidos por los dos personajes, no kilómetros ni cantidad de pasos.
 grafo_star_wars.insert_arista("Luke Skywalker", "Leia Organa", 5)
 grafo_star_wars.insert_arista("Darth Vader", "Leia Organa", 4)
 grafo_star_wars.insert_arista("Leia Organa", "Han Solo", 5)
 grafo_star_wars.insert_arista("Han Solo", "Boba Fett", 2)
 grafo_star_wars.insert_arista("Yoda", "Luke Skywalker", 2)
-# Finn no fue creado como vértice: insert_arista omite esta conexión sin producir error.
-grafo_star_wars.insert_arista("Rey", "Finn", 2)  
-# Poe Dameron no está en personajes: esta conexión se omite.
-grafo_star_wars.insert_arista("Rey", "Poe Dameron", 3)  
+# Finn no está en personajes. Esta llamada no crea una conexión válida: habría que cargar el
+# personaje antes.
+grafo_star_wars.insert_arista("Rey", "Finn", 2)
+grafo_star_wars.insert_arista("Rey", "Poe Dameron", 3)
 grafo_star_wars.insert_arista("Chewbacca", "Han Solo", 6)
-# También se omite esta conexión porque Poe Dameron no fue cargado.
-grafo_star_wars.insert_arista("BB-8", "Poe Dameron", 3)  
+grafo_star_wars.insert_arista("BB-8", "Poe Dameron", 3)
 grafo_star_wars.insert_arista("C-3PO", "Han Solo", 5)
 grafo_star_wars.insert_arista("C-3PO", "Leia Organa", 4)
-grafo_star_wars.insert_arista("R2-D2", "C-3PO", 7)  
-grafo_star_wars.insert_arista("R2-D2", "Leia Organa", 3) 
-grafo_star_wars.insert_arista("Darth Vader", "Boba Fett", 1)  
-# Ya se cargó Han Solo -> Boba Fett en un grafo no dirigido: esto duplica esa conexión.
-grafo_star_wars.insert_arista("Boba Fett", "Han Solo", 2)  
+grafo_star_wars.insert_arista("R2-D2", "C-3PO", 7)
+grafo_star_wars.insert_arista("R2-D2", "Leia Organa", 3)
+grafo_star_wars.insert_arista("Darth Vader", "Boba Fett", 1)
+grafo_star_wars.insert_arista("Boba Fett", "Han Solo", 2)
 grafo_star_wars.insert_arista("Kylo Ren", "Rey", 3)
 grafo_star_wars.insert_arista("Kylo Ren", "Han Solo", 2)
-# Obi-Wan Kenobi no fue cargado; esta arista no se incorpora al grafo.
-grafo_star_wars.insert_arista("Yoda", "Obi-Wan Kenobi", 3) 
-# Esta conexión también se omite por el vértice faltante.
-grafo_star_wars.insert_arista("Luke Skywalker", "Obi-Wan Kenobi", 3)  
+grafo_star_wars.insert_arista("Yoda", "Obi-Wan Kenobi", 3)
+grafo_star_wars.insert_arista("Luke Skywalker", "Obi-Wan Kenobi", 3)
 
-# B- Hallar el árbol de expansión mínima y determinar si contiene a Yoda
-# Devuelve (bosque, contiene_yoda) luego de aplicar Kruskal y comprobar la presencia de Yoda en las
-# cadenas resultantes.
+# Obtiene los grupos de conexiones mínimas y devuelve además si alguno menciona a Yoda. El método de
+# esta versión no filtra el bosque por origen.
 def arbol_expansion_minimo_yoda(graph):
-    # Kruskal considera todo el grafo; Yoda no actúa como punto inicial en esta implementación.
-    bosque = graph.kruskal("Yoda")  # "Yoda" es solo un punto de partida
+    bosque = graph.kruskal("Yoda")
+    # La implementación devuelve grupos escritos como texto. any responde True si al menos uno de
+    # esos textos menciona a Yoda.
     contiene_yoda = any("Yoda" in arbol for arbol in bosque)
     return bosque, contiene_yoda
 
-# Ejecutar funciones
-# A- Mostrar el grafo
 grafo_star_wars.show_graph()
 
-# B- Hallar el árbol de expansión mínima
 bosque, yoda_presente = arbol_expansion_minimo_yoda(grafo_star_wars)
 print("Árbol de expansión mínimo contiene a Yoda:", yoda_presente)
 
-# c) Determinar cuál es el número máximo de episodios que comparten dos personajes
-# Busca el mayor peso entre todas las adyacencias. Con pesos positivos representa el máximo de
-# episodios compartidos.
+# Devuelve el mayor número de episodios de una conexión. No devuelve los personajes: esa información
+# la obtiene la otra consulta.
 def max_episodios_compartidos(graph):
     max_peso = 0
     for nodo in graph.elements:
         for arista in nodo['aristas']:
+            # Conservamos el mayor peso visto hasta ahora. Cada conexión nueva sólo lo reemplaza si
+            # tiene más episodios.
             if arista['peso'] > max_peso:
                 max_peso = arista['peso']
     return max_peso
 
-# Llamar a la función y mostrar el resultado
 max_peso = max_episodios_compartidos(grafo_star_wars)
 print(f"El número máximo de episodios que comparten dos personajes es: {max_peso}")
 
-# Devuelve (peso_máximo, (origen, destino)) recorriendo las aristas. Parte de 0, adecuado para estos
-# pesos positivos.
+# Devuelve dos datos: el mayor número de episodios y la pareja de personajes de una conexión que
+# tiene ese peso.
 def arista_mas_grande(graph):
     max_peso = 0
-    nodos = (None, None)  # Inicializa nodos como una tupla vacía
-    
+    nodos = (None, None)
+
     for nodo in graph.elements:
         for arista in nodo['aristas']:
             if arista['peso'] > max_peso:
                 max_peso = arista['peso']
-                nodos = (nodo['value'], arista['value'])  # Almacena los nodos de la arista más grande
-    
+                # Además de la cantidad de episodios, guardamos los dos personajes de esa relación
+                # para poder mostrar quiénes son.
+                nodos = (nodo['value'], arista['value'])
+
     return max_peso, nodos
 
-# Llamar a la función y mostrar el resultado
 peso_maximo, nodos_conectados = arista_mas_grande(grafo_star_wars)
 print(f"La arista más grande tiene un peso de {peso_maximo} y conecta a los nodos: {nodos_conectados[0]} y {nodos_conectados[1]}")
-

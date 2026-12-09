@@ -1,30 +1,29 @@
-# -*- coding: utf-8 -*-
-# ALGORITMOS Y ESTRUCTURAS DE DATOS
-# Heaps máximo y mínimo auxiliares de grafos.
-# Origen: codigo/grafo/heap.py
+# ESTRUCTURA AUXILIAR
+# Heap: elegir por prioridad
 #
-# Objetivo: Dijkstra y Kruskal usan HeapMin como cola de prioridad. Se conserva una copia local para
-# que los imports originales funcionen.
+# PARA QUÉ SIRVE
+# Guarda datos de modo que el próximo a atender quede en la posición 0 de una lista. HeapMin elige
+# el menor valor; HeapMax elige el mayor. No significa que toda la lista esté ordenada.
 #
-# Edición de estudio: se agregan explicaciones sin modificar las instrucciones ejecutables.
-# Las notas ERROR PREVIO / OBSERVACIÓN describen limitaciones del material original.
+# CÓMO LEERLA
+# El elemento de posición i tiene a su padre en (i-1)//2. Sus hijos están en 2*i+1 y 2*i+2. float
+# lo sube y sink lo baja cuando cambia el orden de prioridades.
+#
 
-
-# Montículo máximo: la raíz contiene el mayor valor o prioridad; no se ordena por completo toda la
-# lista.
 class HeapMax():
 
-    # Crea una lista interna vacía para almacenar los elementos de la estructura.
+    # Crea la lista vacía del heap. El dato prioritario ocupará la posición 0 cuando haya elementos.
     def __init__(self):
         self.elements = []
-    
-    # Agrega value al final de la lista y lo hace flotar para restablecer la propiedad del heap.
+
+    # Recibe un dato, lo agrega al final y lo hace subir si debe atenderse antes que su padre. Así
+    # recupera el orden de prioridades.
     def add(self, value):
         self.elements.append(value)
         self.float(len(self.elements)-1)
 
-    # Extrae y devuelve la raíz; coloca el último elemento en su lugar y lo hunde. Si está vacío,
-    # devuelve None.
+    # Retira y devuelve el elemento que debe salir primero. Para no dejar un hueco, pone el último
+    # en la raíz y lo baja hasta reacomodar el heap.
     def remove(self):
         if len(self.elements) > 0:
             self.interchange(0, len(self.elements)-1)
@@ -34,25 +33,27 @@ class HeapMax():
         else:
             return None
 
-    # Intercambia las posiciones index_1 e index_2 de la lista interna; no devuelve valor.
+    # Recibe dos posiciones e intercambia sus contenidos. Se usa para subir o bajar un dato sin
+    # perderlo.
     def interchange(self, index_1, index_2):
         self.elements[index_1], self.elements[index_2] = self.elements[index_2], self.elements[index_1]
 
-    # Hace subir el elemento mientras mejora la prioridad de su padre, ubicado en (index - 1) // 2.
+    # Mientras un dato deba ir antes que su padre, intercambia sus posiciones y sigue comparando más
+    # arriba. Es lo que se llama hacer flotar. En esta clase, el número mayor tiene preferencia.
     def float(self, index):
-        # En la representación por lista, el padre de i se ubica en (i-1)//2.
+        # Ubicamos al padre usando la posición de lista, no un enlace entre objetos. Después de
+        # subir un nivel hay que recalcularlo.
         father = (index-1) // 2
         while index > 0 and self.elements[index] > self.elements[father]:
             self.interchange(index, father)
             index = father
-            # En la representación por lista, el padre de i se ubica en (i-1)//2.
             father = (index-1) // 2
 
-    # Compara el nodo con sus hijos 2*index+1 y 2*index+2; lo baja por el hijo de mayor prioridad
-    # hasta recuperar el orden.
+    # Compara el dato con sus hijos y lo baja por el hijo que debe atenderse antes. Repite hasta que
+    # ya esté en una posición válida. En esta clase, el número mayor tiene preferencia.
     def sink(self, index):
-        # Los hijos de i se ubican en 2*i+1 y 2*i+2; se verifican los límites para no salir de la
-        # lista.
+        # Calculamos dónde estaría el hijo izquierdo. Antes de leerlo hay que comprobar que esa
+        # posición exista en la lista.
         left_child = (index * 2) + 1
         control = True
         while control and left_child < len(self.elements):
@@ -64,23 +65,19 @@ class HeapMax():
             if self.elements[index] < self.elements[max]:
                 self.interchange(index, max)
                 index = max
-                # Los hijos de i se ubican en 2*i+1 y 2*i+2; se verifican los límites para no salir
-                # de la lista.
                 left_child = (index * 2) + 1
             else:
                 control = False
 
-    # Usa elements como lista interna y hace flotar sus elementos. Comparte la lista recibida; esta
-    # implementación cuesta O(n log n).
+    # Recibe una lista y la acomoda como heap. No hace una copia: también cambia la lista que
+    # recibió.
     def heapify(self, elements):
-        # Se conserva la misma referencia a la lista recibida: posteriores cambios del heap también
-        # afectan esa lista.
         self.elements = elements
         for i in range(len(self.elements)):
             self.float(i)
 
-    # Extrae repetidamente la raíz y devuelve una lista ordenada: descendente en HeapMax, ascendente
-    # en HeapMin. Vacía el heap.
+    # Saca todos los elementos por orden de prioridad y devuelve esa lista. El heap queda vacío al
+    # terminar.
     def sort(self):
         result = []
         amount_elements = len(self.elements)
@@ -88,29 +85,30 @@ class HeapMax():
             value = self.remove()
             result.append(value)
         return result
-    
-    # Busca linealmente una entrada cuyo dato[0] coincida con value; devuelve su índice o None.
-    # Requiere ese formato de datos.
+
+    # Busca el nombre de un punto dentro de las entradas del heap y devuelve su posición. Espera que
+    # el dato asociado tenga el nombre en su primera posición; no sirve para cualquier formato.
     def search(self, value):
         for index, element in enumerate(self.elements):
-            # Esta búsqueda supone entradas [prioridad, dato] donde dato[0] identifica al elemento;
-            # no sirve para cualquier dato escalar.
             if element[1][0] == value:
                 return index
-    
-    # Inserta value con priority. En HeapMax gana el número mayor; en HeapMin, el menor.
+
+    # Recibe un dato y una prioridad numérica. Los guarda juntos para decidir qué dato debe salir
+    # primero.
     def arrive(self, value, priority):
         self.add([priority, value])
 
-    # Extrae y devuelve la entrada de mayor prioridad mediante remove. Se conserva el nombre
-    # original escrito con una sola t.
+    # Retira y devuelve la entrada prioritaria mediante remove. La entrada contiene tanto la
+    # prioridad como el dato; se conserva este nombre escrito con una sola t.
     def atention(self):
         return self.remove()
 
-    # Cambia la prioridad de una entrada [prioridad, dato] y la hace flotar o hundir. Se conserva el
-    # nombre original; presupone un índice válido.
+    # Recibe una posición y una prioridad nueva. Compara con la anterior y elige si el dato debe
+    # subir o bajar. Se conserva el nombre original, aunque está mal escrito.
     def change_proirity(self, index, new_priority):
         if index < len(self.elements):
+            # Conservamos el número anterior para decidir hacia dónde mover el dato. Si se
+            # reemplazara antes de comparar, no se detectaría el cambio.
             previous_priority = self.elements[index][0]
             self.elements[index][0] = new_priority
             if new_priority > previous_priority:
@@ -118,22 +116,20 @@ class HeapMax():
             elif new_priority < previous_priority:
                 self.sink(index)
 
-
-# Montículo mínimo: la raíz contiene el menor valor o prioridad; se usa para atender primero el
-# costo menor.
 class HeapMin():
 
-    # Crea una lista interna vacía para almacenar los elementos de la estructura.
+    # Crea la lista vacía del heap. El dato prioritario ocupará la posición 0 cuando haya elementos.
     def __init__(self):
         self.elements = []
-    
-    # Agrega value al final de la lista y lo hace flotar para restablecer la propiedad del heap.
+
+    # Recibe un dato, lo agrega al final y lo hace subir si debe atenderse antes que su padre. Así
+    # recupera el orden de prioridades.
     def add(self, value):
         self.elements.append(value)
         self.float(len(self.elements)-1)
 
-    # Extrae y devuelve la raíz; coloca el último elemento en su lugar y lo hunde. Si está vacío,
-    # devuelve None.
+    # Retira y devuelve el elemento que debe salir primero. Para no dejar un hueco, pone el último
+    # en la raíz y lo baja hasta reacomodar el heap.
     def remove(self):
         if len(self.elements) > 0:
             self.interchange(0, len(self.elements)-1)
@@ -143,25 +139,23 @@ class HeapMin():
         else:
             return None
 
-    # Intercambia las posiciones index_1 e index_2 de la lista interna; no devuelve valor.
+    # Recibe dos posiciones e intercambia sus contenidos. Se usa para subir o bajar un dato sin
+    # perderlo.
     def interchange(self, index_1, index_2):
         self.elements[index_1], self.elements[index_2] = self.elements[index_2], self.elements[index_1]
 
-    # Hace subir el elemento mientras mejora la prioridad de su padre, ubicado en (index - 1) // 2.
+    # Mientras un dato deba ir antes que su padre, intercambia sus posiciones y sigue comparando más
+    # arriba. Es lo que se llama hacer flotar. En esta clase, el número menor tiene preferencia.
     def float(self, index):
-        # En la representación por lista, el padre de i se ubica en (i-1)//2.
         father = (index-1) // 2
         while index > 0 and self.elements[index] < self.elements[father]:
             self.interchange(index, father)
             index = father
-            # En la representación por lista, el padre de i se ubica en (i-1)//2.
             father = (index-1) // 2
 
-    # Compara el nodo con sus hijos 2*index+1 y 2*index+2; lo baja por el hijo de mayor prioridad
-    # hasta recuperar el orden.
+    # Compara el dato con sus hijos y lo baja por el hijo que debe atenderse antes. Repite hasta que
+    # ya esté en una posición válida. En esta clase, el número menor tiene preferencia.
     def sink(self, index):
-        # Los hijos de i se ubican en 2*i+1 y 2*i+2; se verifican los límites para no salir de la
-        # lista.
         left_child = (index * 2) + 1
         control = True
         while control and left_child < len(self.elements):
@@ -173,23 +167,19 @@ class HeapMin():
             if self.elements[index] > self.elements[min]:
                 self.interchange(index, min)
                 index = min
-                # Los hijos de i se ubican en 2*i+1 y 2*i+2; se verifican los límites para no salir
-                # de la lista.
                 left_child = (index * 2) + 1
             else:
                 control = False
 
-    # Usa elements como lista interna y hace flotar sus elementos. Comparte la lista recibida; esta
-    # implementación cuesta O(n log n).
+    # Recibe una lista y la acomoda como heap. No hace una copia: también cambia la lista que
+    # recibió.
     def heapify(self, elements):
-        # Se conserva la misma referencia a la lista recibida: posteriores cambios del heap también
-        # afectan esa lista.
         self.elements = elements
         for i in range(len(self.elements)):
             self.float(i)
 
-    # Extrae repetidamente la raíz y devuelve una lista ordenada: descendente en HeapMax, ascendente
-    # en HeapMin. Vacía el heap.
+    # Saca todos los elementos por orden de prioridad y devuelve esa lista. El heap queda vacío al
+    # terminar.
     def sort(self):
         result = []
         amount_elements = len(self.elements)
@@ -198,26 +188,25 @@ class HeapMin():
             result.append(value)
         return result
 
-    # Busca linealmente una entrada cuyo dato[0] coincida con value; devuelve su índice o None.
-    # Requiere ese formato de datos.
+    # Busca el nombre de un punto dentro de las entradas del heap y devuelve su posición. Espera que
+    # el dato asociado tenga el nombre en su primera posición; no sirve para cualquier formato.
     def search(self, value):
         for index, element in enumerate(self.elements):
-            # Esta búsqueda supone entradas [prioridad, dato] donde dato[0] identifica al elemento;
-            # no sirve para cualquier dato escalar.
             if element[1][0] == value:
                 return index
 
-    # Inserta value con priority. En HeapMax gana el número mayor; en HeapMin, el menor.
+    # Recibe un dato y una prioridad numérica. Los guarda juntos para decidir qué dato debe salir
+    # primero.
     def arrive(self, value, priority):
         self.add([priority, value])
 
-    # Extrae y devuelve la entrada de mayor prioridad mediante remove. Se conserva el nombre
-    # original escrito con una sola t.
+    # Retira y devuelve la entrada prioritaria mediante remove. La entrada contiene tanto la
+    # prioridad como el dato; se conserva este nombre escrito con una sola t.
     def atention(self):
         return self.remove()
 
-    # Cambia la prioridad de una entrada [prioridad, dato] y la hace flotar o hundir. Se conserva el
-    # nombre original; presupone un índice válido.
+    # Recibe una posición y una prioridad nueva. Compara con la anterior y elige si el dato debe
+    # subir o bajar. Se conserva el nombre original, aunque está mal escrito.
     def change_proirity(self, index, new_priority):
         if index < len(self.elements):
             previous_priority = self.elements[index][0]
@@ -226,41 +215,3 @@ class HeapMin():
                 self.float(index)
             elif new_priority > previous_priority:
                 self.sink(index)
-
-
-# h = HeapMin()
-# h.add(17)
-# h.add(3)
-# h.add(20)
-# h.add(1)
-# h.add(15)
-# h.add(30)
-# print(h.elements)
-# a = input()
-# elements = [19, 50, 10, 0, 40, 25]
-# h.heapify(elements)
-# print(h.elements)
-# a =input()
-# print(h.sort())
-
-# nombres = ['ana', 'juan', 'mario', 'julieta', 'pepito', 'lola']
-# from random import randint
-
-# for nombre in nombres:
-#     priority = randint(1,3)
-#     h.arrive(nombre, priority)
-
-#     print(h.elements)
-#     a = input()
-
-# while len(h.elements) > 0:
-#     print(h.atention())
-
-# h.elements = [[1, 'pepito'], [1, 'mario'], [1, 'ana'], [2, 'juan'], [2, 'julieta'], [3, 'lola']]
-
-# h.change_proirity(0, 3)
-
-# print(h.elements)
-# a = input()
-# while len(h.elements) > 0:
-#     print(h.atention())

@@ -62,3 +62,9 @@ El ejercicio `02_expresiones_posfijas.py` conserva un `AttributeError` previo al
 - [Qué cambió de ubicación y cómo se comprobó](00_documentacion/REORGANIZACION_Y_VERIFICACION.md).
 
 Las referencias a los repositorios fuente permanecen en la documentación y en las cabeceras de los códigos para conservar su procedencia.
+
+## Cómo leer los comentarios
+
+Cada ejercicio comienza explicando para qué sirve, qué datos usa, qué resultado muestra y un ejemplo para seguirlo a mano. Después, los comentarios junto a los bloques explican por qué se hace cada paso. Por ejemplo: recordar desde qué habitación llegamos permite reconstruir una ruta; no es sólo guardar un valor en un diccionario.
+
+Los archivos de `estructuras/` explican las operaciones de las clases con ejemplos simples de fila, pila, puntos conectados y casillas de un árbol.

@@ -1,48 +1,49 @@
-# -*- coding: utf-8 -*-
-# ALGORITMOS Y ESTRUCTURAS DE DATOS
-# Pila LIFO auxiliar de grafos.
-# Origen: codigo/grafo/pila.py
+# ESTRUCTURA AUXILIAR
+# Pila: recuperar primero lo último guardado
 #
-# Objetivo: Almacena resultados de Dijkstra y permite extraerlos en orden inverso al de inserción.
+# PARA QUÉ SIRVE
+# Funciona como una pila de platos: se agrega arriba y se retira primero lo de arriba. Ejemplo:
+# guardamos A y B; al sacar, sale B antes que A.
 #
-# Edición de estudio: se agregan explicaciones sin modificar las instrucciones ejecutables.
-# Las notas ERROR PREVIO / OBSERVACIÓN describen limitaciones del material original.
+# CÓMO LEERLA
+# push guarda, pop retira y on_top sólo mira el último. Los caminos calculados por el grafo se
+# guardan aquí para recuperarlos después.
+#
 
-
-# Pila LIFO: el último elemento que entra es el primero que sale.
 class Stack:
 
-    # Crea una lista interna vacía para almacenar los elementos de la estructura.
+    # Crea una pila vacía. La última posición de su lista será la parte de arriba.
     def __init__(self):
         self.__elements = []
 
-    # Agrega element al tope de la pila (final de la lista), sin devolver valor.
+    # Recibe un dato y lo agrega arriba de la pila. Será el próximo que se retire.
     def push(self, element):
         self.__elements.append(element)
 
-    # Retira y devuelve el último elemento agregado (LIFO), o None si la pila está vacía.
+    # Retira el dato de arriba, es decir, el último que entró. Conviene comprobar antes que la pila
+    # tenga elementos.
     def pop(self):
         if len(self.__elements) > 0:
             return self.__elements.pop()
         else:
             return None
 
-    # Devuelve el elemento del tope sin retirarlo, o None si la pila está vacía.
+    # Mira el dato de arriba sin quitarlo. Devuelve None si no hay ninguno.
     def on_top(self):
         if len(self.__elements) > 0:
             return self.__elements[-1]
         else:
             return None
 
-    # Devuelve la cantidad actual de elementos de la estructura en O(1).
+    # Devuelve cuántos datos hay en la pila.
     def size(self):
         return len(self.__elements)
 
-    # Devuelve True si la pila no tiene elementos y False en caso contrario.
+    # Devuelve True si ya no hay datos para retirar y False si todavía queda alguno.
     def is_empty(self):
         return len(self.__elements) == 0
 
-    # Devuelve la lista interna de la pila, no una copia; modificarla también modifica la
-    # estructura.
+    # Permite acceder a todos los datos guardados. Devuelve la lista interna: modificarla desde
+    # afuera también modifica la pila.
     def get_elements(self):
-        return self.__elements  # Devuelve los elementos de la pila
+        return self.__elements

@@ -1,12 +1,35 @@
-# Fuente: https://github.com/EllianaDuarte11/Algoritmos-2026/blob/bdd8b725f2b897c67d4d68cbaa39deae7cabe2f4/graph_ejercicio_14.py
-# Guía y reparaciones: consultar el README del tema y 00_documentacion/ORIGEN_Y_VARIANTES.md en la raíz.
-# EXPLICACIÓN EN ESPAÑOL
-# Calcula el cableado de una casa usando un grafo ponderado.
-# Origen: graph_ejercicio_14.py
-# Los comentarios explican el código; las reparaciones están detalladas en CAMBIOS.md.
+# EJERCICIO
+# Cablear una casa usando un grafo de objetos
+#
+# PARA QUÉ SIRVE
+# Elegir cables para conectar toda la casa con el menor total y calcular una ruta corta entre dos
+# ambientes.
+#
+# DATOS QUE USA
+# ambientes enumera habitaciones. Cada tupla de conexiones tiene (ambiente inicial, ambiente
+# final, metros).
+#
+# IDEA PARA ENTENDERLO
+# Se construye una red y se hacen dos consultas: Kruskal para el cableado completo y Dijkstra para
+# la ruta entre habitación 1 y sala de estar.
+#
+# QUÉ VAS A VER
+# Con estos datos, el cableado total elegido mide 45 metros. La ruta pedida mide 7 metros y pasa
+# por baño 1.
+#
+# EJEMPLO PARA SEGUIRLO
+# La función camino_mas_corto recuerda dos cosas de cada habitación: el menor costo encontrado y
+# desde qué habitación se llegó a ella.
+#
 
-# Carga contextlib para utilizar sus funciones en este archivo.
-# Localiza las estructuras del tema para ejecutar este archivo desde cualquier carpeta.
+# NOMBRES QUE APARECEN EN EL CÓDIGO
+# vértice: un punto de la red; arista: una conexión. En inglés aparecen como vertex y edge.
+# origin/origen es desde dónde salimos; destination/destino es a dónde queremos llegar.
+# weight/peso es el costo de una conexión; el costo de una ruta suma todas las que atraviesa.
+#
+
+# PREPARACIÓN. Estas líneas permiten encontrar las clases auxiliares de este tema. No resuelven el
+# ejercicio; el trabajo con los datos empieza después de los imports.
 from pathlib import Path as _RutaProyecto
 import sys as _sistema
 _carpeta_tema = _RutaProyecto(__file__).resolve().parents[1]
@@ -14,30 +37,20 @@ _sistema.path.insert(0, str(_carpeta_tema / "estructuras"))
 _sistema.path.insert(0, str(_carpeta_tema / "datos"))
 
 import contextlib
-# Carga io para utilizar sus funciones en este archivo.
 import io
-# Carga inf desde math para reutilizar sus operaciones.
 from math import inf
 
-# graph.py ejecuta código de prueba cuando se importa (imprime cosas), por eso se silencia
 with contextlib.redirect_stdout(io.StringIO()):
-    # Carga Graph desde graph para reutilizar sus operaciones.
     from grafo_objetos import Graph
-# Carga HeapMin desde heap para reutilizar sus operaciones.
 from heap_prioridades import HeapMin
 
-# ---------------------------------------------------------------
-# a. Ambientes de la casa (vértices)
-# ---------------------------------------------------------------
-# Guarda en ambientes una lista con los datos iniciales de este bloque.
+# PASO 1. Cargamos habitaciones y posibles conexiones. Un ambiente es un punto del grafo; una
+# conexión es un cable con su longitud.
 ambientes = [
     'cocina', 'comedor', 'cochera', 'quincho', 'baño 1', 'baño 2',
     'habitación 1', 'habitación 2', 'sala de estar', 'terraza', 'patio',
 ]
 
-# b. (ambiente 1, ambiente 2, distancia en metros)
-# Todos los ambientes tienen al menos 3 conexiones; la sala de estar y el patio tienen 5.
-# Guarda en conexiones una lista con los datos iniciales de este bloque.
 conexiones = [
     ('cocina', 'comedor', 4), ('cocina', 'sala de estar', 6), ('cocina', 'patio', 5),
     ('cocina', 'cochera', 9),
@@ -51,125 +64,83 @@ conexiones = [
     ('terraza', 'patio', 4),
 ]
 
-
-# ---------------------------------------------------------------
-# Grafo no dirigido
-# ---------------------------------------------------------------
-# Guarda en casa un grafo nuevo con el sentido de conexiones indicado.
 casa = Graph(is_dir=False)
 
-# Recorre ambientes; en cada vuelta guarda el elemento en ambiente.
-# Recorre ambientes; en cada vuelta ambiente recibe el elemento correspondiente.
 for ambiente in ambientes:
     casa.add_vertex(ambiente)
 
-# Recorre conexiones; en cada vuelta guarda el elemento en (ambiente1, ambiente2, metros).
-# Recorre conexiones; en cada vuelta (ambiente1, ambiente2, metros) recibe el elemento correspondiente.
 for ambiente1, ambiente2, metros in conexiones:
     casa.add_edge(metros, ambiente1, ambiente2)
 
-
-# ---------------------------------------------------------------
-# Funciones
-# ---------------------------------------------------------------
-# Calcula un camino de costo mínimo y reconstruye la secuencia mediante predecesores.
-# Parámetro origen: nombre del vértice de partida.
-# Parámetro destino: nombre del vértice de llegada.
+# Recibe casa, origen y destino. Devuelve (lista de ambientes de la ruta, metros totales). Si no hay
+# ruta, devuelve una lista vacía y distancia infinita.
 def camino_mas_corto(casa, origen, destino):
-    # Registra el mejor costo conocido para llegar a cada vértice.
-    # Guarda en distancia un diccionario vacío para acumular claves y valores.
+    # Para cada habitación guardaremos el menor costo encontrado hasta ahora. No es la distancia de
+    # un solo cable, sino la suma de la ruta completa.
     distancia = {}
-    # Registra el predecesor de cada vértice para reconstruir la ruta.
-    # Guarda en anterior un diccionario vacío para acumular claves y valores.
+    # También recordamos desde qué habitación llegamos. Esto permite reconstruir la ruta una vez
+    # terminadas las cuentas.
     anterior = {}
-    # Recorre casa; en cada vuelta guarda el elemento en vertice.
-    # Recorre casa; en cada vuelta vertice recibe el elemento correspondiente.
     for vertice in casa:
-        # Actualiza distancia[vertice.value] con inf.
+        # Al empezar no conocemos una ruta: usamos infinito para que cualquier ruta real pueda
+        # mejorarla.
         distancia[vertice.value] = inf
-        # Actualiza anterior[vertice.value] con None, que indica ausencia de dato o de nodo.
         anterior[vertice.value] = None
-    # Actualiza distancia[origen] con 0.
+    # Ya estamos en el origen; llegar desde él a sí mismo cuesta cero metros.
     distancia[origen] = 0
 
-    # Guarda en pendientes una cola de prioridad mínima, inicialmente vacía.
-    pendientes = HeapMin()                        # el heap entrega siempre el de menor distancia
-    # Incorpora el dato a pendientes; se atiende según el orden o la prioridad de esa estructura.
+    # Atendemos primero la habitación con menor costo propuesto. El heap mínimo permite retirarla
+    # antes que las más lejanas.
+    pendientes = HeapMin()
     pendientes.arrive(origen, 0)
-    # Procesa elementos pendientes hasta vaciar la estructura o cumplir el límite del ciclo.
-    # Sigue procesando mientras queden nodos pendientes en la estructura auxiliar.
     while pendientes.size() > 0:
-        # Desempaqueta el resultado en costo, actual, respetando ese mismo orden.
-        costo, actual = pendientes.attention()    # el heap devuelve [distancia, ambiente]
-        # Ejecuta esta rama cuando se cumple: costo == distancia[actual].
-        if costo == distancia[actual]:            # si el costo es viejo (ya se mejoró) se ignora
-            # Guarda en posicion el resultado de buscar en casa; comprobá si existe antes de usarlo.
+        costo, actual = pendientes.attention()
+        # Puede haber propuestas viejas para la misma habitación. Sólo seguimos con la que coincide
+        # con el mejor costo que conservamos.
+        if costo == distancia[actual]:
             posicion = casa.search(actual, 'value')
-            # Revisa las aristas que salen del vértice actual.
-            # Recorre casa[posicion].edges; en cada vuelta conexion recibe el elemento correspondiente.
             for conexion in casa[posicion].edges:
-                # Guarda en nuevo_costo el cálculo costo + conexion.weight.
+                # Probamos ir hasta el ambiente actual y desde allí tomar otro cable: sumamos lo
+                # recorrido y los metros del cable siguiente.
                 nuevo_costo = costo + conexion.weight
-                # Si esta ruta mejora la distancia conocida, guarda el costo y el predecesor.
-                # Ejecuta esta rama cuando se cumple: nuevo_costo < distancia[conexion.destination].
+                # Esta ruta es más corta que la conocida: cambiamos su costo y recordamos que
+                # llegamos desde actual.
                 if nuevo_costo < distancia[conexion.destination]:
-                    # Actualiza distancia[conexion.destination] con nuevo_costo.
                     distancia[conexion.destination] = nuevo_costo
-                    # Actualiza anterior[conexion.destination] con actual.
                     anterior[conexion.destination] = actual
-                    # Incorpora el dato a pendientes; se atiende según el orden o la prioridad de esa
-                    # estructura.
                     pendientes.arrive(conexion.destination, nuevo_costo)
 
-    # Acumula el recorrido desde destino hacia origen; luego se invierte.
-    # Guarda en camino una lista vacía.
     camino = []
-    # Ejecuta esta rama cuando se cumple: distancia[destino] != inf.
     if distancia[destino] != inf:
-        # Guarda en ambiente destino.
         ambiente = destino
-        # Repite este bloque mientras se cumpla: ambiente is not None.
-        # Repite el bloque mientras se cumpla ambiente is not None.
-        while ambiente is not None:               # se arma el camino de atrás para adelante
-            # Agrega ambiente al final de camino.
+        while ambiente is not None:
             camino.append(ambiente)
-            # Guarda en ambiente el dato de anterior ubicado en la posición o clave ambiente.
+            # Seguimos al ambiente anterior, desde el destino hacia el origen. Al terminar
+            # invertimos la lista para imprimirla en el sentido del viaje.
             ambiente = anterior[ambiente]
         camino.reverse()
-    # Devuelve juntos, en este orden: camino, distancia[destino].
     return camino, distancia[destino]
 
-
-# ---------------------------------------------------------------
-# Programa principal
-# ---------------------------------------------------------------
 print('--- a y b. Ambientes y sus conexiones (distancia en metros) ---')
-# Recorre casa; en cada vuelta guarda el elemento en vertice.
-# Recorre casa; en cada vuelta vertice recibe el elemento correspondiente.
 for vertice in casa:
     print(vertice.value, '-', len(vertice.edges), 'conexiones:')
-    # Revisa las aristas que salen del vértice actual.
-    # Recorre vertice.edges; en cada vuelta conexion recibe el elemento correspondiente.
     for conexion in vertice.edges:
         print('    ', conexion.destination, ':', conexion.weight, 'm')
 
 print('\n--- c. Árbol de expansión mínimo ---')
-# Guarda en arbol el bosque de expansión mínima calculado con Kruskal.
-arbol = casa.kruskal('cocina')           # texto con las aristas: "origen-destino-peso;origen-destino-peso;..."
-# Guarda en metros_cable 0.
+# PASO 2. Esta consulta elige cables para conectar toda la casa. Sumamos sus pesos para saber el
+# material necesario: con estos datos da 45 metros.
+arbol = casa.kruskal('cocina')
 metros_cable = 0
-# Recorre arbol.split(';'); en cada vuelta guarda el elemento en arista.
-# Recorre arbol.split(';'); en cada vuelta arista recibe el elemento correspondiente.
 for arista in arbol.split(';'):
-    # Desempaqueta el resultado en origen, destino, metros, respetando ese mismo orden.
     origen, destino, metros = arista.split('-')
     print(origen, '<->', destino, ':', metros, 'm')
-    # Suma int(metros) en metros_cable para acumular el resultado.
     metros_cable += int(metros)
 print('Metros de cable necesarios para conectar todos los ambientes:', metros_cable)
 
 print('\n--- d. Camino más corto de habitación 1 a sala de estar ---')
-# Desempaqueta el resultado en camino, metros, respetando ese mismo orden.
+# PASO 3. La ruta de este par de ambientes requiere 7 metros: habitación 1 -> baño 1 -> sala de
+# estar.
 camino, metros = camino_mas_corto(casa, 'habitación 1', 'sala de estar')
 print('Camino:', ' -> '.join(camino))
 print('Metros de cable de red entre el router y el Smart TV:', metros)

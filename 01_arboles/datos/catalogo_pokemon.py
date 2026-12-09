@@ -1,9 +1,12 @@
-# Datos del catálogo de Pokémon para los índices de nombre, número y tipo.
-# Cada diccionario representa un Pokémon:
-# - nombre y numero identifican el registro.
-# - tipos y debilidades contienen listas de tipos.
-# - mega y gigamax indican con True/False si dispone de esas formas.
-# Esta lista se importa desde el ejercicio; no necesita lectura de archivos externos.
+# DATOS DEL CATÁLOGO DE POKÉMON
+# Este archivo no hace búsquedas: contiene las 127 fichas que usa el ejercicio 11.
+# pokemons es una lista; cada elemento de la lista es la ficha de un Pokémon.
+# Por ejemplo, ficha['nombre'] obtiene su nombre y ficha['tipos'] sus tipos.
+# numero: número que identifica al Pokémon.
+# tipos: lista porque un Pokémon puede tener más de un tipo.
+# debilidades: tipos de ataques frente a los que es débil según estos datos.
+# mega y gigamax: True significa que tiene esa forma; False, que no la tiene.
+# El ejercicio importa esta lista y la organiza en tres árboles; los datos siguen en Python.
 
 pokemons = [{'nombre': 'Geodude',
   'numero': 74,

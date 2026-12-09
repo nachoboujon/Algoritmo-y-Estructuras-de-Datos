@@ -7,7 +7,7 @@
       "origen": "ejercicio_5.Arbol.py",
       "destino": "01_arboles/ejercicios/06_heroes_y_villanos_avl.py",
       "git_blob_sha1_original": "6ec11b657c2de03268206601bccb000c193731ee",
-      "sha256_comentado": "2b4f0f9ab0ee421d1d1bbdfc805f3e8445661e82860216596a9a1b7a3a39ba39",
+      "sha256_comentado": "e4c7f095ba35ddd2ee489a505acfd21e97a773cacb8c5a1e6c68148761b634f2",
       "comentarios_detallados_adicionales": 39,
       "correcciones": []
     },
@@ -15,7 +15,7 @@
       "origen": "ejercicio_23.Arbol.py",
       "destino": "01_arboles/ejercicios/08_criaturas_avl.py",
       "git_blob_sha1_original": "4b4525127b79b6c83e7aee59f5d71411d74ffe8f",
-      "sha256_comentado": "6278f8a6dd1ca42b7becaef8290b4647357094ee6d7f3661e50d147655ef4ae1",
+      "sha256_comentado": "ca3a3f1e50a93062d5922743dd61866ad4528682da1e762646a5ec31889105ef",
       "comentarios_detallados_adicionales": 86,
       "correcciones": []
     },
@@ -23,7 +23,7 @@
       "origen": "ejercicio_1_pokemon.py",
       "destino": "01_arboles/ejercicios/11_catalogo_pokemon_tipos.py",
       "git_blob_sha1_original": "83ec05d6acc13709823f88128ccbef1e802844f6",
-      "sha256_comentado": "c6dc70b6cac934f34ece825e95765b3233acc45c0faf93d5eebcb2f1fdd8cffd",
+      "sha256_comentado": "02592a3f256293306ad312867312bf549363b36a0eb80912648a21950b944798",
       "comentarios_detallados_adicionales": 57,
       "correcciones": [
         "Se restituyó if nodo is None antes de crear un tipo; faltaba el if correspondiente al else."
@@ -33,7 +33,7 @@
       "origen": "tree.py",
       "destino": "01_arboles/estructuras/arbol_avl_catalogos.py",
       "git_blob_sha1_original": "6d3036e64d5c2b8f6e203b1375aaa50c602540f8",
-      "sha256_comentado": "d1cc11a63b3ba36d78c8852ab3c673008d5a0b4cf0c55ac4172ed75faa43972d",
+      "sha256_comentado": "df79406715ab7a66dc42947f1e3a54783b907a98bb5148ac0b3c695e36bf1df8",
       "comentarios_detallados_adicionales": 210,
       "correcciones": [
         "Al reemplazar un nodo con dos hijos se copian también other_values para no mezclar claves y registros."
@@ -43,7 +43,7 @@
       "origen": "arbol_base.py",
       "destino": "01_arboles/estructuras/arbol_catalogo_base.py",
       "git_blob_sha1_original": "1b45f7fc50b41b4b4a794358cc3a1deebca27aa4",
-      "sha256_comentado": "a9f304cea2121fac8892da379e18501f87f52208933f81a9b80a3366dfd3bf1d",
+      "sha256_comentado": "d74ccd2f34861e982abf7a07d99f3629ab967670db8dc659771f2b09b2380c7d",
       "comentarios_detallados_adicionales": 33,
       "correcciones": []
     },
@@ -51,7 +51,7 @@
       "origen": "queue_.py",
       "destino": "01_arboles/estructuras/cola_recorridos.py",
       "git_blob_sha1_original": "a18dc75d3e0041acde0696730b326d329ee5bd84",
-      "sha256_comentado": "3239bf88ba24c8075eb671769c494ed1a3a50c047542a4dd22c6e555b2f7e6aa",
+      "sha256_comentado": "efca026ba43710914c8bcd3a00928ef346556c488a2ce118f02ed8347cfcb1e6",
       "comentarios_detallados_adicionales": 5,
       "correcciones": []
     },
@@ -59,7 +59,7 @@
       "origen": "pokemon.json",
       "destino": "01_arboles/datos/catalogo_pokemon.py",
       "git_blob_sha1_original": "0780cdda17508edc6c701cd3fdb016995ad5c716",
-      "sha256_comentado": "612766095601b6a14ddff3a1d73bc7ba3db6f1c9424250c05f2785abff8ceee0",
+      "sha256_comentado": "01e295ee466f160ee620d9b6c70e1dbe989314c267942dd9ba4a75611ccbd2b1",
       "comentarios_detallados_adicionales": 0,
       "correcciones": [],
       "transformacion": "Los mismos registros se expresan como la lista de diccionarios pokemons en un módulo Python."
@@ -68,7 +68,7 @@
       "origen": "graph_ejercicio_5.py",
       "destino": "02_grafos/ejercicios/02_red_informatica.py",
       "git_blob_sha1_original": "fcf4621ac6a38c327852f6866c307ec265e967c1",
-      "sha256_comentado": "5c1240e0d5c6f8956a2cce172c18fbb1182ec1a6eb8840edef510a375b5f2ece",
+      "sha256_comentado": "c907b4ee6ed66da8607c25157901d3fbeaf0171e178d71c86477c928595969a3",
       "comentarios_detallados_adicionales": 75,
       "correcciones": []
     },
@@ -76,7 +76,7 @@
       "origen": "graph_ejercicio_14.py",
       "destino": "02_grafos/ejercicios/04_cableado_casa_objetos.py",
       "git_blob_sha1_original": "dbea08c4ea5f6fc34ed2a92d4f71dcaf70137696",
-      "sha256_comentado": "2e26576e932bb68f685921276673fa983e4f1768a931663cfe0ba8c9df40d01a",
+      "sha256_comentado": "1da6dad6d0a1e078207034a4210a8fcd147bb4ac06f1e3aff4b2df23ec2d7711",
       "comentarios_detallados_adicionales": 46,
       "correcciones": []
     },
@@ -84,7 +84,7 @@
       "origen": "ejercicio_2_starwars.py",
       "destino": "02_grafos/ejercicios/07_personajes_star_wars_objetos.py",
       "git_blob_sha1_original": "acc83ac077f66ef550f9ef6bdac020e587358c11",
-      "sha256_comentado": "7a509b6f8ce3d6c02361dfd6672e499da1c948def8ba1cbc8b0dca76ea48f467",
+      "sha256_comentado": "137fd9db5c75fb31b7c86ca7555b9629b789b043637322ecb9fb7f13271830d4",
       "comentarios_detallados_adicionales": 68,
       "correcciones": []
     },
@@ -92,7 +92,7 @@
       "origen": "graph.py",
       "destino": "02_grafos/estructuras/grafo_objetos.py",
       "git_blob_sha1_original": "3fd761ef7d17e17dbe2b36bcf3827c0bad7f3589",
-      "sha256_comentado": "da9ec2863705608ebe5dd31f6c4d895b13a21f210c70f9404aeb23d7bdeec734",
+      "sha256_comentado": "376e2e204fe7383ef6677615681106b8fea5ceb1bb49641782db0b7d1657e2ab",
       "comentarios_detallados_adicionales": 191,
       "correcciones": [
         "Se corrigió el import list_ a list, nombre del módulo que existe en el repositorio.",
@@ -103,7 +103,7 @@
       "origen": "heap.py",
       "destino": "02_grafos/estructuras/heap_prioridades.py",
       "git_blob_sha1_original": "82a2ff1cee1e9a76d72b12aba3d67420a669e408",
-      "sha256_comentado": "20c4e1e8565b530693897157d0056450cb1c4cc325b612748c9e64f2ddcdf276",
+      "sha256_comentado": "93530ed3c14ad22ab441f41688e2976bb651254be8dd870bb0be35d750e9174c",
       "comentarios_detallados_adicionales": 104,
       "correcciones": []
     },
@@ -111,7 +111,7 @@
       "origen": "list.py",
       "destino": "02_grafos/estructuras/lista_ordenada.py",
       "git_blob_sha1_original": "62709f73890d2a1e82a1139fbb1c7235df7a7426",
-      "sha256_comentado": "2b28a60464bbf3555e11816ad5d8efaec53ff21d8f7947a328a2256e6bd3d3b8",
+      "sha256_comentado": "4afa8f87f0d89c1d5f22627fcc23e187d10991a76b74b243ca3e2e991014a49e",
       "comentarios_detallados_adicionales": 34,
       "correcciones": []
     },
@@ -119,7 +119,7 @@
       "origen": "queue_.py",
       "destino": "02_grafos/estructuras/cola_recorridos.py",
       "git_blob_sha1_original": "a18dc75d3e0041acde0696730b326d329ee5bd84",
-      "sha256_comentado": "3239bf88ba24c8075eb671769c494ed1a3a50c047542a4dd22c6e555b2f7e6aa",
+      "sha256_comentado": "efca026ba43710914c8bcd3a00928ef346556c488a2ce118f02ed8347cfcb1e6",
       "comentarios_detallados_adicionales": 5,
       "correcciones": []
     },
@@ -127,7 +127,7 @@
       "origen": "stack (1).py",
       "destino": "02_grafos/estructuras/pila_caminos.py",
       "git_blob_sha1_original": "e8208471ea5f5321d820d6566ac2d4ffa85d8561",
-      "sha256_comentado": "98dd66a0661e65998c47785ea431ce271647589ab4fdfb8885e5bec3a82cae05",
+      "sha256_comentado": "69520cc3f844c247bb2ff1393f3f19781a0de8380f4ed66fec8905a75a65f6b4",
       "comentarios_detallados_adicionales": 16,
       "correcciones": []
     },
@@ -135,7 +135,7 @@
       "origen": "starwars_data.py",
       "destino": "02_grafos/datos/personajes_star_wars.py",
       "git_blob_sha1_original": "c606710ff5a52dae1a423a93dad7cbbdd8374a5e",
-      "sha256_comentado": "d2b3e7dd5ef1a012d293d49de0d6e3091754ff891afed0cea2c7da6ebc84e90c",
+      "sha256_comentado": "8e2c4695d5ab00eda83f39b60cd023ce12e280b418ebd27b75480b404924f7f0",
       "comentarios_detallados_adicionales": 2,
       "correcciones": []
     }

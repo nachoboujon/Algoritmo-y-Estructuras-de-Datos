@@ -1,30 +1,30 @@
-# Fuente: https://github.com/EllianaDuarte11/Algoritmos-2026/blob/bdd8b725f2b897c67d4d68cbaa39deae7cabe2f4/queue_.py
-# Guía y reparaciones: consultar el README del tema y 00_documentacion/ORIGEN_Y_VARIANTES.md en la raíz.
-# EXPLICACIÓN EN ESPAÑOL
-# Implementa una cola FIFO: sale primero el elemento que llegó primero.
-# Origen: queue_.py
-# Los comentarios explican el código; las reparaciones están detalladas en CAMBIOS.md.
+# ESTRUCTURA AUXILIAR
+# Cola: una fila de espera
+#
+# PARA QUÉ SIRVE
+# Guarda datos para atenderlos en el mismo orden en que llegaron. Ejemplo: entran Ana y Luis; sale
+# primero Ana. En árboles y grafos permite visitar primero los puntos más cercanos al inicio.
+#
+# CÓMO LEERLA
+# arrive agrega al final; attention retira del principio. Esta clase no decide prioridades:
+# respeta el orden de llegada.
+#
 
-# Cola FIFO almacenada en una lista privada; se agrega al final y se retira del principio.
 class Queue():
-    # Inicializa los atributos que usará cada nueva instancia de Queue.
+    # Crea una fila vacía. self.__elements es la lista donde se guardarán los datos mientras
+    # esperan.
     def __init__(self):
-        # Inicializa self.__elements como lista vacía para acumular elementos.
-        # Crea el almacenamiento interno; la estructura comienza sin elementos.
         self.__elements = []
-    # Agrega un dato a la estructura; en el heap lo guarda junto con su prioridad.
-    # Parámetro value: valor que se almacena, busca o elimina según la operación.
+    # Recibe un dato y lo pone al final de la fila. Los datos que ya estaban siguen delante de él.
     def arrive(self, value):
-        # Agrega value al final de self.__elements.
         self.__elements.append(value)
-    # Retira el siguiente dato según el orden de la estructura; devuelve None si está vacía.
+    # Retira y devuelve el primero de la fila. Por ejemplo, si entraron Ana y Luis, sale Ana. Con la
+    # fila vacía devuelve None.
     def attention(self):
-        # Entrega a quien llamó la función una de dos alternativas, según se cumpla self.__elements.
         return self.__elements.pop(0) if self.__elements else None
-    # Devuelve la cantidad de elementos almacenados.
+    # Devuelve cuántos datos siguen esperando en la fila.
     def size(self):
-        # Entrega a quien llamó la función la cantidad de elementos de self.__elements.
         return len(self.__elements)
-    # Muestra el contenido de la cola.
+    # Muestra todos los datos que esperan, sin retirarlos.
     def show(self):
         print(self.__elements)
