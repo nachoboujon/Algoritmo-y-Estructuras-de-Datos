@@ -1,0 +1,143 @@
+{
+  "repositorio": "https://github.com/EllianaDuarte11/Algoritmos-2026",
+  "commit": "bdd8b725f2b897c67d4d68cbaa39deae7cabe2f4",
+  "fecha": "2026-12-09",
+  "archivos": [
+    {
+      "origen": "ejercicio_5.Arbol.py",
+      "destino": "01_arboles/ejercicios/06_heroes_y_villanos_avl.py",
+      "git_blob_sha1_original": "6ec11b657c2de03268206601bccb000c193731ee",
+      "sha256_comentado": "2b4f0f9ab0ee421d1d1bbdfc805f3e8445661e82860216596a9a1b7a3a39ba39",
+      "comentarios_detallados_adicionales": 39,
+      "correcciones": []
+    },
+    {
+      "origen": "ejercicio_23.Arbol.py",
+      "destino": "01_arboles/ejercicios/08_criaturas_avl.py",
+      "git_blob_sha1_original": "4b4525127b79b6c83e7aee59f5d71411d74ffe8f",
+      "sha256_comentado": "6278f8a6dd1ca42b7becaef8290b4647357094ee6d7f3661e50d147655ef4ae1",
+      "comentarios_detallados_adicionales": 86,
+      "correcciones": []
+    },
+    {
+      "origen": "ejercicio_1_pokemon.py",
+      "destino": "01_arboles/ejercicios/11_catalogo_pokemon_json.py",
+      "git_blob_sha1_original": "83ec05d6acc13709823f88128ccbef1e802844f6",
+      "sha256_comentado": "7eeebe5529f1651f979d30756f005c0311540f14da1f427152718e600e379574",
+      "comentarios_detallados_adicionales": 57,
+      "correcciones": [
+        "Se restituyó if nodo is None antes de crear un tipo; faltaba el if correspondiente al else."
+      ]
+    },
+    {
+      "origen": "tree.py",
+      "destino": "01_arboles/estructuras/arbol_avl_catalogos.py",
+      "git_blob_sha1_original": "6d3036e64d5c2b8f6e203b1375aaa50c602540f8",
+      "sha256_comentado": "d1cc11a63b3ba36d78c8852ab3c673008d5a0b4cf0c55ac4172ed75faa43972d",
+      "comentarios_detallados_adicionales": 210,
+      "correcciones": [
+        "Al reemplazar un nodo con dos hijos se copian también other_values para no mezclar claves y registros."
+      ]
+    },
+    {
+      "origen": "arbol_base.py",
+      "destino": "01_arboles/estructuras/arbol_catalogo_base.py",
+      "git_blob_sha1_original": "1b45f7fc50b41b4b4a794358cc3a1deebca27aa4",
+      "sha256_comentado": "a9f304cea2121fac8892da379e18501f87f52208933f81a9b80a3366dfd3bf1d",
+      "comentarios_detallados_adicionales": 33,
+      "correcciones": []
+    },
+    {
+      "origen": "queue_.py",
+      "destino": "01_arboles/estructuras/cola_recorridos.py",
+      "git_blob_sha1_original": "a18dc75d3e0041acde0696730b326d329ee5bd84",
+      "sha256_comentado": "3239bf88ba24c8075eb671769c494ed1a3a50c047542a4dd22c6e555b2f7e6aa",
+      "comentarios_detallados_adicionales": 5,
+      "correcciones": []
+    },
+    {
+      "origen": "pokemon.json",
+      "destino": "01_arboles/datos/pokemon.json",
+      "git_blob_sha1_original": "0780cdda17508edc6c701cd3fdb016995ad5c716",
+      "sha256_comentado": "85461120415dae408fc30cf36a8fe4426ca66880202e98cd6d474ae2fccfa5ab",
+      "comentarios_detallados_adicionales": 0,
+      "correcciones": []
+    },
+    {
+      "origen": "graph_ejercicio_5.py",
+      "destino": "02_grafos/ejercicios/02_red_informatica.py",
+      "git_blob_sha1_original": "fcf4621ac6a38c327852f6866c307ec265e967c1",
+      "sha256_comentado": "5c1240e0d5c6f8956a2cce172c18fbb1182ec1a6eb8840edef510a375b5f2ece",
+      "comentarios_detallados_adicionales": 75,
+      "correcciones": []
+    },
+    {
+      "origen": "graph_ejercicio_14.py",
+      "destino": "02_grafos/ejercicios/04_cableado_casa_objetos.py",
+      "git_blob_sha1_original": "dbea08c4ea5f6fc34ed2a92d4f71dcaf70137696",
+      "sha256_comentado": "2e26576e932bb68f685921276673fa983e4f1768a931663cfe0ba8c9df40d01a",
+      "comentarios_detallados_adicionales": 46,
+      "correcciones": []
+    },
+    {
+      "origen": "ejercicio_2_starwars.py",
+      "destino": "02_grafos/ejercicios/07_personajes_star_wars_objetos.py",
+      "git_blob_sha1_original": "acc83ac077f66ef550f9ef6bdac020e587358c11",
+      "sha256_comentado": "7a509b6f8ce3d6c02361dfd6672e499da1c948def8ba1cbc8b0dca76ea48f467",
+      "comentarios_detallados_adicionales": 68,
+      "correcciones": []
+    },
+    {
+      "origen": "graph.py",
+      "destino": "02_grafos/estructuras/grafo_objetos.py",
+      "git_blob_sha1_original": "3fd761ef7d17e17dbe2b36bcf3827c0bad7f3589",
+      "sha256_comentado": "da9ec2863705608ebe5dd31f6c4d895b13a21f210c70f9404aeb23d7bdeec734",
+      "comentarios_detallados_adicionales": 191,
+      "correcciones": [
+        "Se corrigió el import list_ a list, nombre del módulo que existe en el repositorio.",
+        "En Dijkstra se quitó la asignación previa de prioridad: change_priority necesita comparar el valor viejo para reordenar el heap."
+      ]
+    },
+    {
+      "origen": "heap.py",
+      "destino": "02_grafos/estructuras/heap_prioridades.py",
+      "git_blob_sha1_original": "82a2ff1cee1e9a76d72b12aba3d67420a669e408",
+      "sha256_comentado": "20c4e1e8565b530693897157d0056450cb1c4cc325b612748c9e64f2ddcdf276",
+      "comentarios_detallados_adicionales": 104,
+      "correcciones": []
+    },
+    {
+      "origen": "list.py",
+      "destino": "02_grafos/estructuras/lista_ordenada.py",
+      "git_blob_sha1_original": "62709f73890d2a1e82a1139fbb1c7235df7a7426",
+      "sha256_comentado": "2b28a60464bbf3555e11816ad5d8efaec53ff21d8f7947a328a2256e6bd3d3b8",
+      "comentarios_detallados_adicionales": 34,
+      "correcciones": []
+    },
+    {
+      "origen": "queue_.py",
+      "destino": "02_grafos/estructuras/cola_recorridos.py",
+      "git_blob_sha1_original": "a18dc75d3e0041acde0696730b326d329ee5bd84",
+      "sha256_comentado": "3239bf88ba24c8075eb671769c494ed1a3a50c047542a4dd22c6e555b2f7e6aa",
+      "comentarios_detallados_adicionales": 5,
+      "correcciones": []
+    },
+    {
+      "origen": "stack (1).py",
+      "destino": "02_grafos/estructuras/pila_caminos.py",
+      "git_blob_sha1_original": "e8208471ea5f5321d820d6566ac2d4ffa85d8561",
+      "sha256_comentado": "98dd66a0661e65998c47785ea431ce271647589ab4fdfb8885e5bec3a82cae05",
+      "comentarios_detallados_adicionales": 16,
+      "correcciones": []
+    },
+    {
+      "origen": "starwars_data.py",
+      "destino": "02_grafos/datos/personajes_star_wars.py",
+      "git_blob_sha1_original": "c606710ff5a52dae1a423a93dad7cbbdd8374a5e",
+      "sha256_comentado": "d2b3e7dd5ef1a012d293d49de0d6e3091754ff891afed0cea2c7da6ebc84e90c",
+      "comentarios_detallados_adicionales": 2,
+      "correcciones": []
+    }
+  ],
+  "organizacion_actualizada": "2026-12-09"
+}

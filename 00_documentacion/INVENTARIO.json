@@ -1,0 +1,155 @@
+{
+  "fecha": "2026-12-09",
+  "ejercicios": 19,
+  "archivos_python": 37,
+  "archivos": [
+    {
+      "archivo": "01_arboles/ejercicios/01_recorridos_y_conteos.py",
+      "sha256": "2d339f8234dc472f2d607463be0ecbd784f1cc7f1a1f0e5f59715db25f4aadba"
+    },
+    {
+      "archivo": "01_arboles/ejercicios/02_expresiones_posfijas.py",
+      "sha256": "e6f67ff39d75faa34f2afb721f07525eaeb04c9e913fa60c1d4e2ddf2f773159"
+    },
+    {
+      "archivo": "01_arboles/ejercicios/03_conteo_por_nivel.py",
+      "sha256": "7069fc190a3cd591def08b2f866ceaa0aeaa73f86100307cc1ed6867fd06942b"
+    },
+    {
+      "archivo": "01_arboles/ejercicios/04_nodos_hojas_y_altura.py",
+      "sha256": "dd2c82a978f40ee84a6a00522a3bfa40b451a388d984bdc9d76512bbb9c33a8e"
+    },
+    {
+      "archivo": "01_arboles/ejercicios/05_decisiones_superheroes.py",
+      "sha256": "f976ffee82092e97fede7e1bf1c1cfe641106197b9aef26cef174ff7ff8c30b1"
+    },
+    {
+      "archivo": "01_arboles/ejercicios/06_heroes_y_villanos_avl.py",
+      "sha256": "2b4f0f9ab0ee421d1d1bbdfc805f3e8445661e82860216596a9a1b7a3a39ba39"
+    },
+    {
+      "archivo": "01_arboles/ejercicios/07_criaturas_abb.py",
+      "sha256": "7ca9a16c0dd526c721266a7f21b67dd1547b0344c1e6d7b52f8ecd3a3dff0645"
+    },
+    {
+      "archivo": "01_arboles/ejercicios/08_criaturas_avl.py",
+      "sha256": "6278f8a6dd1ca42b7becaef8290b4647357094ee6d7f3661e50d147655ef4ae1"
+    },
+    {
+      "archivo": "01_arboles/ejercicios/09_huffman.py",
+      "sha256": "97c3a320a3e27a61a25ce804bd6d7f2eedbe48631fb80f120f6354e6c8d86079"
+    },
+    {
+      "archivo": "01_arboles/ejercicios/10_catalogo_pokemon_avl.py",
+      "sha256": "5c8c731b2ea315ce7577de2efd3dbe509d821ebbac6cf6b3df6bdc63eacb4dda"
+    },
+    {
+      "archivo": "01_arboles/ejercicios/11_catalogo_pokemon_json.py",
+      "sha256": "7eeebe5529f1651f979d30756f005c0311540f14da1f427152718e600e379574"
+    },
+    {
+      "archivo": "01_arboles/estructuras/arbol_avl.py",
+      "sha256": "fa4497b1c52bc27d12617d57d3d3f51ed97a7b820fe719ba567184c58a9acd93"
+    },
+    {
+      "archivo": "01_arboles/estructuras/arbol_avl_catalogos.py",
+      "sha256": "d1cc11a63b3ba36d78c8852ab3c673008d5a0b4cf0c55ac4172ed75faa43972d"
+    },
+    {
+      "archivo": "01_arboles/estructuras/arbol_binario.py",
+      "sha256": "1751661eedb3d760b09431db7538184029be0954530ed6f2b5cb62890a95a87e"
+    },
+    {
+      "archivo": "01_arboles/estructuras/arbol_catalogo_base.py",
+      "sha256": "a9f304cea2121fac8892da379e18501f87f52208933f81a9b80a3366dfd3bf1d"
+    },
+    {
+      "archivo": "01_arboles/estructuras/cola.py",
+      "sha256": "ffe0d0ebb5ef32bdf6c0cd0217c6866d8f139249f23982eff4f4d9adfb509c5c"
+    },
+    {
+      "archivo": "01_arboles/estructuras/cola_recorridos.py",
+      "sha256": "3239bf88ba24c8075eb671769c494ed1a3a50c047542a4dd22c6e555b2f7e6aa"
+    },
+    {
+      "archivo": "02_grafos/datos/personajes_star_wars.py",
+      "sha256": "d2b3e7dd5ef1a012d293d49de0d6e3091754ff891afed0cea2c7da6ebc84e90c"
+    },
+    {
+      "archivo": "02_grafos/ejercicios/01_recorridos_y_arbol_minimo.py",
+      "sha256": "ad2a36553ae1ad4dc24fa807f4c0e67fcece7f88cc3ca253e750db5c7f05e164"
+    },
+    {
+      "archivo": "02_grafos/ejercicios/02_red_informatica.py",
+      "sha256": "5c1240e0d5c6f8956a2cce172c18fbb1182ec1a6eb8840edef510a375b5f2ece"
+    },
+    {
+      "archivo": "02_grafos/ejercicios/03_cableado_casa_diccionarios.py",
+      "sha256": "f3dac305f04eca46e8e876e888fcd41a2856b69c399304f81c228103390f1402"
+    },
+    {
+      "archivo": "02_grafos/ejercicios/04_cableado_casa_objetos.py",
+      "sha256": "2e26576e932bb68f685921276673fa983e4f1768a931663cfe0ba8c9df40d01a"
+    },
+    {
+      "archivo": "02_grafos/ejercicios/05_maravillas_mundo.py",
+      "sha256": "653341f87357392af7d634519f00f862f2a96c8bacb188fd0e746736847c4018"
+    },
+    {
+      "archivo": "02_grafos/ejercicios/06_personajes_star_wars_diccionarios.py",
+      "sha256": "b1aa9b09675d376f9fa34588b84e9850287fb7633f85c88c6a2a24cc5a820b9c"
+    },
+    {
+      "archivo": "02_grafos/ejercicios/07_personajes_star_wars_objetos.py",
+      "sha256": "7a509b6f8ce3d6c02361dfd6672e499da1c948def8ba1cbc8b0dca76ea48f467"
+    },
+    {
+      "archivo": "02_grafos/estructuras/cola.py",
+      "sha256": "c2d187657feb29dce753d8cd8e6cd4e5468c6bbc874bc099cc2b75da92c54402"
+    },
+    {
+      "archivo": "02_grafos/estructuras/cola_recorridos.py",
+      "sha256": "3239bf88ba24c8075eb671769c494ed1a3a50c047542a4dd22c6e555b2f7e6aa"
+    },
+    {
+      "archivo": "02_grafos/estructuras/grafo_diccionarios.py",
+      "sha256": "e929adc274a5822605b8602c89b9977bc45c539a198a0e9678bf5c506408c352"
+    },
+    {
+      "archivo": "02_grafos/estructuras/grafo_objetos.py",
+      "sha256": "da9ec2863705608ebe5dd31f6c4d895b13a21f210c70f9404aeb23d7bdeec734"
+    },
+    {
+      "archivo": "02_grafos/estructuras/heap.py",
+      "sha256": "46a9695dad6a13d2b97305ebc7b866fb0a352a5e99511ae10f687328b5c17eee"
+    },
+    {
+      "archivo": "02_grafos/estructuras/heap_prioridades.py",
+      "sha256": "20c4e1e8565b530693897157d0056450cb1c4cc325b612748c9e64f2ddcdf276"
+    },
+    {
+      "archivo": "02_grafos/estructuras/lista_ordenada.py",
+      "sha256": "2b28a60464bbf3555e11816ad5d8efaec53ff21d8f7947a328a2256e6bd3d3b8"
+    },
+    {
+      "archivo": "02_grafos/estructuras/pila.py",
+      "sha256": "1bb77c80eef0f179f44eb047837be47810844126beffb406b9aa418a6b572bc3"
+    },
+    {
+      "archivo": "02_grafos/estructuras/pila_caminos.py",
+      "sha256": "98dd66a0661e65998c47785ea431ce271647589ab4fdfb8885e5bec3a82cae05"
+    },
+    {
+      "archivo": "03_heaps/ejercicios/01_atencion_pedidos.py",
+      "sha256": "4e1d938a85ab7a38e056bc56e4916d29c48833d1b817e1c9c8c66bd3b788f96a"
+    },
+    {
+      "archivo": "03_heaps/estructuras/heap.py",
+      "sha256": "370266f7ac589762ef989c4dafd21209cef412fd3012d8831819037be52747cb"
+    },
+    {
+      "archivo": "03_heaps/estructuras/heap_pedidos.py",
+      "sha256": "29b1df10b73a2c10c3e89433ee8b3aea71787c1fa3c6e0d6d92be712f758fbc1"
+    }
+  ]
+}
